@@ -1,0 +1,654 @@
+{
+  "suite": "ood15_2k",
+  "windows": 30,
+  "positions": 61410,
+  "equal_domain_mean_kld": 0.09120172272504114,
+  "equal_expected_complete": true,
+  "equal_expected_mean_kld": 0.09120172272504114,
+  "missing_expected_domains": [],
+  "unweighted_window_mean_kld": 0.09120172272504114,
+  "unweighted_bca_ci95": [
+    0.08165327587305,
+    0.10312084228076074
+  ],
+  "paired_bootstrap_ci95": {
+    "mean_diff": 0.09120172272504114,
+    "ci95": [
+      0.08731905277823618,
+      0.09492665431484344
+    ],
+    "p_two_sided": 0.0,
+    "resamples": 5000,
+    "n_domains": 15,
+    "stratified_equal_domain": true,
+    "per_domain": {
+      "agriculture_ecology": {
+        "n_windows": 2,
+        "mean_diff": 0.13608737046345212,
+        "ci95": [
+          0.13213995117220917,
+          0.14003478975469508
+        ]
+      },
+      "astronomy_astrophysics": {
+        "n_windows": 2,
+        "mean_diff": 0.162001633968806,
+        "ci95": [
+          0.15114199471899722,
+          0.1728612732186148
+        ]
+      },
+      "biomedical_clinical": {
+        "n_windows": 2,
+        "mean_diff": 0.0870340624937134,
+        "ci95": [
+          0.06692324142122553,
+          0.10714488356620128
+        ]
+      },
+      "classical_literature": {
+        "n_windows": 2,
+        "mean_diff": 0.10449219255643752,
+        "ci95": [
+          0.0932872043482403,
+          0.11569718076463473
+        ]
+      },
+      "earth_climate_science": {
+        "n_windows": 2,
+        "mean_diff": 0.05971562067181219,
+        "ci95": [
+          0.0483972081938647,
+          0.07103403314975969
+        ]
+      },
+      "economics_policy": {
+        "n_windows": 2,
+        "mean_diff": 0.07536207331945913,
+        "ci95": [
+          0.07112082011426375,
+          0.07960332652465452
+        ]
+      },
+      "electrical_engineering": {
+        "n_windows": 2,
+        "mean_diff": 0.09242889608689325,
+        "ci95": [
+          0.09151961411635295,
+          0.09333817805743354
+        ]
+      },
+      "financial_filings": {
+        "n_windows": 2,
+        "mean_diff": 0.10017774429870954,
+        "ci95": [
+          0.08673543667304771,
+          0.11362005192437137
+        ]
+      },
+      "historical_archives": {
+        "n_windows": 2,
+        "mean_diff": 0.11221241856431445,
+        "ci95": [
+          0.08998266257465351,
+          0.1344421745539754
+        ]
+      },
+      "linguistics_grammar": {
+        "n_windows": 2,
+        "mean_diff": 0.07527153245315983,
+        "ci95": [
+          0.06872254836802304,
+          0.08182051653829663
+        ]
+      },
+      "materials_chemistry": {
+        "n_windows": 2,
+        "mean_diff": 0.06414713545160777,
+        "ci95": [
+          0.05797559850771866,
+          0.07031867239549688
+        ]
+      },
+      "mechanical_aerospace": {
+        "n_windows": 2,
+        "mean_diff": 0.05021013878848885,
+        "ci95": [
+          0.046699126444884456,
+          0.05372115113209325
+        ]
+      },
+      "music_art_theory": {
+        "n_windows": 2,
+        "mean_diff": 0.08409378757253111,
+        "ci95": [
+          0.07510939991242813,
+          0.0930781752326341
+        ]
+      },
+      "patents_ip": {
+        "n_windows": 2,
+        "mean_diff": 0.08775076342678875,
+        "ci95": [
+          0.08709789775813451,
+          0.08840362909544298
+        ]
+      },
+      "philosophy_ethics": {
+        "n_windows": 2,
+        "mean_diff": 0.07704047075944316,
+        "ci95": [
+          0.07611115944067316,
+          0.07796978207821316
+        ]
+      }
+    }
+  },
+  "median_kld": 0.03037708805759056,
+  "p90_kld": 0.22041088804254402,
+  "p99_kld": 0.9122773597801996,
+  "p99_9_kld": 2.3818655550994663,
+  "max_kld": 7.377035729149385,
+  "top1_agreement_pct": 88.66634098680997,
+  "top1_wilson95_pct": [
+    88.41319624340028,
+    88.91464854195331
+  ],
+  "perplexity_ratio": 1.047267599943415,
+  "teacher_mean_ppl": 4.9146703012085355,
+  "student_mean_ppl": 5.146974970859843,
+  "teacher_mean_nll": 1.5922246712288193,
+  "student_mean_nll": 1.6384091577988449,
+  "by_domain_mean_kld": {
+    "agriculture_ecology": 0.13608737046345212,
+    "astronomy_astrophysics": 0.162001633968806,
+    "biomedical_clinical": 0.0870340624937134,
+    "classical_literature": 0.10449219255643752,
+    "earth_climate_science": 0.05971562067181219,
+    "economics_policy": 0.07536207331945913,
+    "electrical_engineering": 0.09242889608689325,
+    "financial_filings": 0.10017774429870954,
+    "historical_archives": 0.11221241856431445,
+    "linguistics_grammar": 0.07527153245315983,
+    "materials_chemistry": 0.06414713545160777,
+    "mechanical_aerospace": 0.05021013878848885,
+    "music_art_theory": 0.08409378757253111,
+    "patents_ip": 0.08775076342678875,
+    "philosophy_ethics": 0.07704047075944316
+  },
+  "by_domain_window_counts": {
+    "agriculture_ecology": 2,
+    "astronomy_astrophysics": 2,
+    "biomedical_clinical": 2,
+    "classical_literature": 2,
+    "earth_climate_science": 2,
+    "economics_policy": 2,
+    "electrical_engineering": 2,
+    "financial_filings": 2,
+    "historical_archives": 2,
+    "linguistics_grammar": 2,
+    "materials_chemistry": 2,
+    "mechanical_aerospace": 2,
+    "music_art_theory": 2,
+    "patents_ip": 2,
+    "philosophy_ethics": 2
+  },
+  "secondary_diagnostics": {
+    "position_decomposition": {
+      "split_pos": 1024,
+      "pos_le_count": 30720,
+      "pos_gt_count": 30690,
+      "pos_le_mean_kld": 0.09949172362280599,
+      "pos_gt_mean_kld": 0.0829036182095854,
+      "pos_gt_kl_mass_fraction": 0.4542848296937162
+    },
+    "role_decomposition": {
+      "assistant_count": 0,
+      "prompt_count": 0,
+      "assistant_only_mean_kld": null,
+      "prompt_only_mean_kld": null
+    },
+    "dsa_indexer_recall_all": null,
+    "dsa_indexer_recall_pos_gt_1024": null,
+    "dsa_recall_gate_gt_095_passed": null,
+    "router_top6_mean_jaccard": 0.8331859063923275,
+    "router_top6_drift_pp": 16.68140936076725
+  },
+  "checks": {
+    "one_window_per_forward": true,
+    "max_cal_13gram_overlap": 0.0,
+    "overlap_gate_strict_passed": true,
+    "overlap_gate_sealed_passed": true,
+    "realized_alignment_rate": 0.641866145578896,
+    "canary_shift1_kld": 10.617042338651645,
+    "canary_passed": true,
+    "r0_first_kld": 0.13213995117220917,
+    "r0_repeat_kld": 0.13213995117220917,
+    "r0_repeat_abs_diff": 0.0,
+    "r0_repeat_passed": true
+  },
+  "rows": [
+    {
+      "window_id": 0,
+      "domain": "agriculture_ecology",
+      "n_pos": 2047,
+      "mean_kld": 0.13213995117220917,
+      "median_kld": 0.05601215789590211,
+      "p90_kld": 0.3340775066316115,
+      "top1_pct": 84.02540302882267,
+      "teacher_ppl": 8.387460380470552,
+      "pos_le_1024_kld": 0.14009755368536525,
+      "pos_gt_1024_kld": 0.12417456996646935,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 1,
+      "domain": "agriculture_ecology",
+      "n_pos": 2047,
+      "mean_kld": 0.14003478975469508,
+      "median_kld": 0.07034507521504697,
+      "p90_kld": 0.33258707635215506,
+      "top1_pct": 82.12017586712261,
+      "teacher_ppl": 9.795247166573327,
+      "pos_le_1024_kld": 0.1478454406087859,
+      "pos_gt_1024_kld": 0.1322165038557811,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 2,
+      "domain": "astronomy_astrophysics",
+      "n_pos": 2047,
+      "mean_kld": 0.15114199471899722,
+      "median_kld": 0.04318322998956865,
+      "p90_kld": 0.41126043796133704,
+      "top1_pct": 86.37029799706887,
+      "teacher_ppl": 3.8442863809779806,
+      "pos_le_1024_kld": 0.1418849234807401,
+      "pos_gt_1024_kld": 0.16040811490274623,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 3,
+      "domain": "astronomy_astrophysics",
+      "n_pos": 2047,
+      "mean_kld": 0.1728612732186148,
+      "median_kld": 0.07093190736212066,
+      "p90_kld": 0.40665093023207766,
+      "top1_pct": 84.22081094284319,
+      "teacher_ppl": 5.961262112062866,
+      "pos_le_1024_kld": 0.17662690796282277,
+      "pos_gt_1024_kld": 0.16909195750202738,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 4,
+      "domain": "biomedical_clinical",
+      "n_pos": 2047,
+      "mean_kld": 0.10714488356620128,
+      "median_kld": 0.042254033310889734,
+      "p90_kld": 0.2603783719213342,
+      "top1_pct": 87.3961895456766,
+      "teacher_ppl": 4.795197501124515,
+      "pos_le_1024_kld": 0.12551040385457674,
+      "pos_gt_1024_kld": 0.08876141066757325,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 5,
+      "domain": "biomedical_clinical",
+      "n_pos": 2047,
+      "mean_kld": 0.06692324142122553,
+      "median_kld": 0.032574893474018034,
+      "p90_kld": 0.14907312035270143,
+      "top1_pct": 88.86174890083048,
+      "teacher_ppl": 5.872573550773117,
+      "pos_le_1024_kld": 0.0653962551931574,
+      "pos_gt_1024_kld": 0.0684517203044531,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 6,
+      "domain": "classical_literature",
+      "n_pos": 2047,
+      "mean_kld": 0.11569718076463473,
+      "median_kld": 0.01400163996899106,
+      "p90_kld": 0.29392019830725974,
+      "top1_pct": 89.00830483634587,
+      "teacher_ppl": 2.8626614106350203,
+      "pos_le_1024_kld": 0.12329024210332211,
+      "pos_gt_1024_kld": 0.10809669707859768,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 7,
+      "domain": "classical_literature",
+      "n_pos": 2047,
+      "mean_kld": 0.0932872043482403,
+      "median_kld": 0.04867949483808028,
+      "p90_kld": 0.2289113895299299,
+      "top1_pct": 85.97948216902785,
+      "teacher_ppl": 6.376774188914226,
+      "pos_le_1024_kld": 0.106182137364902,
+      "pos_gt_1024_kld": 0.08037966631396702,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 8,
+      "domain": "earth_climate_science",
+      "n_pos": 2047,
+      "mean_kld": 0.07103403314975969,
+      "median_kld": 0.003045886807323881,
+      "p90_kld": 0.1555060292781434,
+      "top1_pct": 93.16072300928188,
+      "teacher_ppl": 1.917525842153808,
+      "pos_le_1024_kld": 0.05789776707715904,
+      "pos_gt_1024_kld": 0.08418314014716247,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 9,
+      "domain": "earth_climate_science",
+      "n_pos": 2047,
+      "mean_kld": 0.0483972081938647,
+      "median_kld": 0.007212411639998418,
+      "p90_kld": 0.1344579232905313,
+      "top1_pct": 91.79286761113825,
+      "teacher_ppl": 2.6520447141771375,
+      "pos_le_1024_kld": 0.05620666737562291,
+      "pos_gt_1024_kld": 0.040580115132163426,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 10,
+      "domain": "economics_policy",
+      "n_pos": 2047,
+      "mean_kld": 0.07112082011426375,
+      "median_kld": 0.02789462283643202,
+      "p90_kld": 0.17399865220210103,
+      "top1_pct": 90.13190034196386,
+      "teacher_ppl": 4.924642254384775,
+      "pos_le_1024_kld": 0.08604574288569089,
+      "pos_gt_1024_kld": 0.05618130797551361,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 11,
+      "domain": "economics_policy",
+      "n_pos": 2047,
+      "mean_kld": 0.07960332652465452,
+      "median_kld": 0.031682158959189466,
+      "p90_kld": 0.20192235802450595,
+      "top1_pct": 88.51978505129458,
+      "teacher_ppl": 5.600186983668023,
+      "pos_le_1024_kld": 0.10661358205901669,
+      "pos_gt_1024_kld": 0.05256666800345521,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 12,
+      "domain": "electrical_engineering",
+      "n_pos": 2047,
+      "mean_kld": 0.09151961411635295,
+      "median_kld": 0.025416966663440774,
+      "p90_kld": 0.21223762021884934,
+      "top1_pct": 89.15486077186127,
+      "teacher_ppl": 4.587372161080919,
+      "pos_le_1024_kld": 0.11374637447033484,
+      "pos_gt_1024_kld": 0.06927112672390189,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 13,
+      "domain": "electrical_engineering",
+      "n_pos": 2047,
+      "mean_kld": 0.09333817805743354,
+      "median_kld": 0.03157013405452651,
+      "p90_kld": 0.236357534188071,
+      "top1_pct": 89.25256472887152,
+      "teacher_ppl": 5.653839699529367,
+      "pos_le_1024_kld": 0.10452249611792941,
+      "pos_gt_1024_kld": 0.08214292713470843,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 14,
+      "domain": "financial_filings",
+      "n_pos": 2047,
+      "mean_kld": 0.11362005192437137,
+      "median_kld": 0.00755549700733201,
+      "p90_kld": 0.30854952288503007,
+      "top1_pct": 90.81582804103566,
+      "teacher_ppl": 2.524420368960784,
+      "pos_le_1024_kld": 0.12610890767177024,
+      "pos_gt_1024_kld": 0.1011189881068382,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 15,
+      "domain": "financial_filings",
+      "n_pos": 2047,
+      "mean_kld": 0.08673543667304771,
+      "median_kld": 0.009255241719047161,
+      "p90_kld": 0.24208009320455587,
+      "top1_pct": 90.7181240840254,
+      "teacher_ppl": 2.7209012976879845,
+      "pos_le_1024_kld": 0.10965846787242961,
+      "pos_gt_1024_kld": 0.06378999781853442,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 16,
+      "domain": "historical_archives",
+      "n_pos": 2047,
+      "mean_kld": 0.08998266257465351,
+      "median_kld": 0.046826245110226386,
+      "p90_kld": 0.18658652992201563,
+      "top1_pct": 87.59159745969711,
+      "teacher_ppl": 8.567098400533688,
+      "pos_le_1024_kld": 0.09976887863139168,
+      "pos_gt_1024_kld": 0.08018688032431148,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 17,
+      "domain": "historical_archives",
+      "n_pos": 2047,
+      "mean_kld": 0.1344421745539754,
+      "median_kld": 0.061035503825928074,
+      "p90_kld": 0.333424195720165,
+      "top1_pct": 86.02833414753297,
+      "teacher_ppl": 5.264553054786615,
+      "pos_le_1024_kld": 0.14017713868246015,
+      "pos_gt_1024_kld": 0.12870160439994957,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 18,
+      "domain": "linguistics_grammar",
+      "n_pos": 2047,
+      "mean_kld": 0.06872254836802304,
+      "median_kld": 0.002602100833076742,
+      "p90_kld": 0.19553175820967927,
+      "top1_pct": 94.1866145578896,
+      "teacher_ppl": 1.8571638730230882,
+      "pos_le_1024_kld": 0.07766646343984918,
+      "pos_gt_1024_kld": 0.05976989046621467,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 19,
+      "domain": "linguistics_grammar",
+      "n_pos": 2047,
+      "mean_kld": 0.08182051653829663,
+      "median_kld": 0.005538191758569933,
+      "p90_kld": 0.22676150201679862,
+      "top1_pct": 92.76990718124084,
+      "teacher_ppl": 1.8074321358774474,
+      "pos_le_1024_kld": 0.0941749722428193,
+      "pos_gt_1024_kld": 0.06945398414198067,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 20,
+      "domain": "materials_chemistry",
+      "n_pos": 2047,
+      "mean_kld": 0.07031867239549688,
+      "median_kld": 0.023252099571376528,
+      "p90_kld": 0.15106646175415794,
+      "top1_pct": 89.88764044943821,
+      "teacher_ppl": 4.636565514791396,
+      "pos_le_1024_kld": 0.08957155319219423,
+      "pos_gt_1024_kld": 0.0510469715784704,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 21,
+      "domain": "materials_chemistry",
+      "n_pos": 2047,
+      "mean_kld": 0.05797559850771866,
+      "median_kld": 0.04053678204650365,
+      "p90_kld": 0.12715154389043276,
+      "top1_pct": 88.76404494382022,
+      "teacher_ppl": 10.282025192046634,
+      "pos_le_1024_kld": 0.055788529273221886,
+      "pos_gt_1024_kld": 0.06016480563980536,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 22,
+      "domain": "mechanical_aerospace",
+      "n_pos": 2047,
+      "mean_kld": 0.046699126444884456,
+      "median_kld": 0.01862456118400991,
+      "p90_kld": 0.1047621539647181,
+      "top1_pct": 90.13190034196386,
+      "teacher_ppl": 4.199241327224545,
+      "pos_le_1024_kld": 0.048991849755886725,
+      "pos_gt_1024_kld": 0.04440416195762511,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 23,
+      "domain": "mechanical_aerospace",
+      "n_pos": 2047,
+      "mean_kld": 0.05372115113209325,
+      "median_kld": 0.02545575669296973,
+      "p90_kld": 0.12776650865361167,
+      "top1_pct": 89.88764044943821,
+      "teacher_ppl": 4.61225607633937,
+      "pos_le_1024_kld": 0.0682418758475139,
+      "pos_gt_1024_kld": 0.03918623215986378,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 24,
+      "domain": "music_art_theory",
+      "n_pos": 2047,
+      "mean_kld": 0.0930781752326341,
+      "median_kld": 0.05019994243484887,
+      "p90_kld": 0.19902275319086726,
+      "top1_pct": 85.5886663409868,
+      "teacher_ppl": 11.902943850400154,
+      "pos_le_1024_kld": 0.09185910494563583,
+      "pos_gt_1024_kld": 0.09429843718169201,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 25,
+      "domain": "music_art_theory",
+      "n_pos": 2047,
+      "mean_kld": 0.07510939991242813,
+      "median_kld": 0.043384371410244364,
+      "p90_kld": 0.15574480968682977,
+      "top1_pct": 87.64044943820225,
+      "teacher_ppl": 14.705361839166326,
+      "pos_le_1024_kld": 0.08263678191147014,
+      "pos_gt_1024_kld": 0.06757465976871453,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 26,
+      "domain": "patents_ip",
+      "n_pos": 2047,
+      "mean_kld": 0.08840362909544298,
+      "median_kld": 0.04499047598858945,
+      "p90_kld": 0.20154831636733297,
+      "top1_pct": 89.69223253541769,
+      "teacher_ppl": 6.694391956194647,
+      "pos_le_1024_kld": 0.0812346552384766,
+      "pos_gt_1024_kld": 0.09557961074699095,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 27,
+      "domain": "patents_ip",
+      "n_pos": 2047,
+      "mean_kld": 0.08709789775813451,
+      "median_kld": 0.042687110724894985,
+      "p90_kld": 0.20964658251708704,
+      "top1_pct": 87.3961895456766,
+      "teacher_ppl": 6.344579892332534,
+      "pos_le_1024_kld": 0.10588399720429209,
+      "pos_gt_1024_kld": 0.06829343457840298,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 28,
+      "domain": "philosophy_ethics",
+      "n_pos": 2047,
+      "mean_kld": 0.07796978207821316,
+      "median_kld": 0.022669597398296396,
+      "p90_kld": 0.18204295661089015,
+      "top1_pct": 90.62042012701514,
+      "teacher_ppl": 4.079385348238885,
+      "pos_le_1024_kld": 0.07774713607266764,
+      "pos_gt_1024_kld": 0.07819264572403783,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    },
+    {
+      "window_id": 29,
+      "domain": "philosophy_ethics",
+      "n_pos": 2047,
+      "mean_kld": 0.07611115944067316,
+      "median_kld": 0.02928435606322217,
+      "p90_kld": 0.1823022136382267,
+      "top1_pct": 88.27552515876893,
+      "teacher_ppl": 5.42049555888574,
+      "pos_le_1024_kld": 0.0833749024626751,
+      "pos_gt_1024_kld": 0.06884031598560965,
+      "assistant_only_kld": null,
+      "prompt_only_kld": null
+    }
+  ],
+  "elapsed_total_s": 355.07,
+  "streaming_mode": "layer_outer_ep"
+}

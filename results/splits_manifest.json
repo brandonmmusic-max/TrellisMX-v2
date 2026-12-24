@@ -1,0 +1,233 @@
+{
+  "schema_version": "trellismx.v2.disjoint-splits.v1",
+  "rollouts_dir": "datasets/dsv41_opd_t1_rollouts/data",
+  "tokenizer_source": "models/DeepSeek-V4.1-Flash-1214",
+  "seed": 20261223,
+  "max_13gram_overlap": 0.01,
+  "max_completion_repeat_ratio": 0.35,
+  "max_upsample_multiplicity": 1,
+  "upsample_multiplicity_cap": 3,
+  "sealed_test_fraction": 0.0,
+  "exclude_share_alike": true,
+  "share_alike_flagged": false,
+  "license_audit": {
+    "share_alike_rows_in_source": 2338,
+    "share_alike_tokens_in_source": 10703429,
+    "share_alike_rows_excluded": 2338,
+    "share_alike_tokens_excluded": 10703429,
+    "share_alike_rows_retained": 0,
+    "share_alike_tokens_retained": 0
+  },
+  "cap_enforcement_basis": "token_share",
+  "elapsed_sec": 280.997,
+  "clustering": {
+    "total_rows": 64587,
+    "unique_clusters": 64001,
+    "multi_row_clusters": 546,
+    "rows_in_multi_clusters": 1132,
+    "max_cluster_size": 4,
+    "largest_cluster_fraction": 6.193196773344481e-05,
+    "top_20_cluster_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "max_key_df": 50,
+    "dropped_high_df_turn_keys_count": 0,
+    "dropped_high_df_turn_keys": {}
+  },
+  "boilerplate_13grams": {
+    "path": "datasets/disjoint_splits_v2/packs/boilerplate_13grams.npy",
+    "sample_size": 4000,
+    "min_df": 20,
+    "boilerplate_13gram_count": 2213,
+    "pval_fraction_excluded": 0.005361378210951942
+  },
+  "split_assignments_dir": "datasets/disjoint_splits_v2/split_assignments",
+  "packs_dir": "datasets/disjoint_splits_v2/packs",
+  "splits": {
+    "P_VAL": {
+      "path": "datasets/disjoint_splits_v2/packs/P_VAL.safetensors",
+      "13gram_index_path": "datasets/disjoint_splits_v2/packs/P_VAL_13grams.npy",
+      "seq_len": 2048,
+      "num_windows": 256,
+      "tokens": 524288,
+      "rejected_overlap_docs": 99
+    },
+    "P_CAL": {
+      "path": "datasets/disjoint_splits_v2/packs/P_CAL.safetensors",
+      "seq_len": 2048,
+      "num_windows": 512,
+      "tokens": 1048576,
+      "dropped_boundary_windows": 9,
+      "rejected_overlap_docs": 232,
+      "rejected_repetition_docs": 5,
+      "w2_guard_folds": {
+        "train_85_clusters": 868,
+        "guard_15_clusters": 147
+      },
+      "domain_tokens": {
+        "chat": 215750,
+        "code": 105159,
+        "finance": 14838,
+        "instruction_following": 42350,
+        "long_context": 122881,
+        "math": 63504,
+        "rl_mixed": 274379,
+        "swe": 125829,
+        "tool_agentic": 136314
+      },
+      "domain_shares": {
+        "chat": 0.1959575078746308,
+        "code": 0.09551191457978354,
+        "finance": 0.013476790275058038,
+        "instruction_following": 0.03846489204398894,
+        "long_context": 0.11160813221387025,
+        "math": 0.05767826456579631,
+        "rl_mixed": 0.24920799561127843,
+        "swe": 0.11428568833537389,
+        "tool_agentic": 0.1238088145002198
+      },
+      "swe_share": 0.11428568833537389,
+      "tool_agentic_share": 0.1238088145002198
+    },
+    "P_DRAFT": {
+      "path": "datasets/disjoint_splits_v2/packs/P_DRAFT.safetensors",
+      "seq_len": 4096,
+      "num_windows": 1024,
+      "tokens": 4194304,
+      "dropped_boundary_windows": 7,
+      "accepted_docs": 189,
+      "rejected_overlap_docs": 507,
+      "rejected_repetition_docs": 7
+    },
+    "P_QAD": {
+      "total_tokens": 124518400,
+      "rollout_tokens": 68485120,
+      "rollout_collected_with_headroom": 72220672,
+      "rollout_share": 0.55,
+      "raw_complement_tokens": 56033280,
+      "raw_complement_share": 0.45,
+      "long_8k_16k_tokens": 31129600,
+      "long_8k_16k_share": 0.25,
+      "short_2k_4k_tokens": 93388800,
+      "short_2k_4k_share": 0.75,
+      "dropped_boundary_windows": 93,
+      "rollout_rejected_overlap_docs": 19583,
+      "rollout_rejected_overlap_eval_docs": 6837,
+      "rollout_rejected_overlap_pval_docs": 6240,
+      "rollout_rejected_overlap_cal_draft_docs": 6506,
+      "rollout_rejected_repetition_docs": 284,
+      "raw_rejected_overlap_docs": 1393,
+      "rollout_domain_tokens": {
+        "chat": 14617301,
+        "code": 7381761,
+        "finance": 631564,
+        "instruction_following": 1853341,
+        "long_context": 7001622,
+        "math": 8849736,
+        "rl_mixed": 9528904,
+        "safety": 879311,
+        "stem": 3934141,
+        "swe": 14942208,
+        "tool_agentic": 2076416,
+        "tool_math": 524367
+      },
+      "raw_complement_domain_tokens": {
+        "code": 8716288,
+        "legal": 7471104,
+        "long_context": 4557374,
+        "multilingual": 8716288,
+        "pretraining": 17432576,
+        "safety": 4569825,
+        "science": 4569825
+      },
+      "raw_complement_domain_shares": {
+        "code": 0.07,
+        "legal": 0.06,
+        "long_context": 0.0366000044973273,
+        "multilingual": 0.07,
+        "pretraining": 0.14,
+        "safety": 0.036699997751336345,
+        "science": 0.036699997751336345
+      },
+      "combined_domain_tokens": {
+        "chat": 14617301,
+        "code": 16098049,
+        "finance": 631564,
+        "instruction_following": 1853341,
+        "legal": 7471104,
+        "long_context": 11558996,
+        "math": 8849736,
+        "multilingual": 8716288,
+        "pretraining": 17432576,
+        "rl_mixed": 9528904,
+        "safety": 5449136,
+        "science": 4569825,
+        "stem": 3934141,
+        "swe": 14942208,
+        "tool_agentic": 2076416,
+        "tool_math": 524367
+      },
+      "swe_share": 0.11650485436893204,
+      "tool_agentic_share": 0.016189879279509455,
+      "pack_files": {
+        "P_QAD_8192.safetensors": {
+          "path": "datasets/disjoint_splits_v2/packs/P_QAD_8192.safetensors",
+          "bucket": "long_8k_16k",
+          "seq_len": 8192,
+          "num_windows": 1900,
+          "tokens": 15564800,
+          "dropped_boundary_windows": 0,
+          "sha256": "e2dc878a4b7cbd452080b5fad41707b193e7fb0ad6b9390f5c9dd4b52319b1f3"
+        },
+        "P_QAD_16384.safetensors": {
+          "path": "datasets/disjoint_splits_v2/packs/P_QAD_16384.safetensors",
+          "bucket": "long_8k_16k",
+          "seq_len": 16384,
+          "num_windows": 950,
+          "tokens": 15564800,
+          "dropped_boundary_windows": 0,
+          "sha256": "b4c2ef427639b3ad4f84bf4f8904777eab54b645469b2e1e2881f62e754c1ff6"
+        },
+        "P_QAD_2048.safetensors": {
+          "path": "datasets/disjoint_splits_v2/packs/P_QAD_2048.safetensors",
+          "bucket": "short_2k_4k",
+          "seq_len": 2048,
+          "num_windows": 22800,
+          "tokens": 46694400,
+          "dropped_boundary_windows": 89,
+          "sha256": "27639ecdec6c0cb65376cdb984a287a1f33d0072ee2f9f49249716c59d8f81a7"
+        },
+        "P_QAD_4096.safetensors": {
+          "path": "datasets/disjoint_splits_v2/packs/P_QAD_4096.safetensors",
+          "bucket": "short_2k_4k",
+          "seq_len": 4096,
+          "num_windows": 11400,
+          "tokens": 46694400,
+          "dropped_boundary_windows": 4,
+          "sha256": "eab1ba7b79094f846b2f5a32509fc122918d6b8c36918b93e16a99cde10b0d16"
+        }
+      },
+      "expanded_from_tokens": 65536000,
+      "expansion_elapsed_sec": 345.95
+    }
+  }
+}

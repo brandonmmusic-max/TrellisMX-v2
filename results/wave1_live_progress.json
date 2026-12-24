@@ -1,0 +1,126 @@
+{
+  "status": "in_progress",
+  "steps": [
+    {
+      "step": 1,
+      "total_steps": 120,
+      "kl": 0.09675,
+      "tv": 0.07047,
+      "hmse": 0.02743,
+      "gn": 1.6385,
+      "lr": 4.17e-07,
+      "step_s": 180.6,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 2,
+      "total_steps": 120,
+      "kl": 0.07046,
+      "tv": 0.07017,
+      "hmse": 0.02669,
+      "gn": 0.924,
+      "lr": 8.33e-07,
+      "step_s": 122.4,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 3,
+      "total_steps": 120,
+      "kl": 0.07912,
+      "tv": 0.06793,
+      "hmse": 0.02251,
+      "gn": 0.6734,
+      "lr": 1.25e-06,
+      "step_s": 147.2,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 4,
+      "total_steps": 120,
+      "kl": 0.08197,
+      "tv": 0.06235,
+      "hmse": 0.02545,
+      "gn": 0.9415,
+      "lr": 1.67e-06,
+      "step_s": 146.8,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 5,
+      "total_steps": 120,
+      "kl": 0.07544,
+      "tv": 0.07555,
+      "hmse": 0.02403,
+      "gn": 0.7207,
+      "lr": 2.08e-06,
+      "step_s": 115.7,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 6,
+      "total_steps": 120,
+      "kl": 0.06076,
+      "tv": 0.06414,
+      "hmse": 0.02087,
+      "gn": 0.5568,
+      "lr": 2.5e-06,
+      "step_s": 127.8,
+      "peak_vram_gib": 69.41
+    },
+    {
+      "step": 7,
+      "total_steps": 120,
+      "kl": 0.09565,
+      "tv": 0.06473,
+      "hmse": 0.02376,
+      "gn": 1.6635,
+      "lr": 2.92e-06,
+      "step_s": 150.1,
+      "peak_vram_gib": 69.52
+    },
+    {
+      "step": 8,
+      "total_steps": 120,
+      "kl": 0.061,
+      "tv": 0.06054,
+      "hmse": 0.02196,
+      "gn": 0.5952,
+      "lr": 3.33e-06,
+      "step_s": 111.7,
+      "peak_vram_gib": 69.52
+    },
+    {
+      "step": 9,
+      "total_steps": 120,
+      "kl": 0.05308,
+      "tv": 0.0539,
+      "hmse": 0.02518,
+      "gn": 0.5023,
+      "lr": 3.75e-06,
+      "step_s": 142.2,
+      "peak_vram_gib": 69.52
+    },
+    {
+      "step": 10,
+      "total_steps": 120,
+      "kl": 0.07415,
+      "tv": 0.05527,
+      "hmse": 0.02362,
+      "gn": 1.152,
+      "lr": 4.17e-06,
+      "step_s": 140.2,
+      "peak_vram_gib": 69.52
+    },
+    {
+      "step": 11,
+      "total_steps": 120,
+      "kl": 0.08549,
+      "tv": 0.06744,
+      "hmse": 0.0792,
+      "gn": 3.3104,
+      "lr": 4.58e-06,
+      "step_s": 140.9,
+      "peak_vram_gib": 70.11
+    }
+  ]
+}

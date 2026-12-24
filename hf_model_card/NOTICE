@@ -1,0 +1,18 @@
+TrellisMX v2 (procedural NPK 2.0) Flare Runtime Package for DeepSeek-V4.1-Flash-1214
+Copyright 2026 Brandon M. Music / Local Inference Lab
+
+This Hugging Face model repository publishes a prepared, click-and-download
+Hyperflare (Flare) v0.7.8 runtime package for DeepSeek-V4.1-Flash-1214 with
+routed experts quantized under TrellisMX v2 (procedural NPK 2.0, machine label
+procedural-npk2, locked variant utcvq2-direct-u4096, layout trle-v1). Encoder
+source code, quantization scripts, and reproduction harnesses are distributed
+separately in the companion GitHub repository.
+
+Third-party attributions:
+1. DeepSeek-V4.1-Flash-1214 (DeepSeek AI, MIT License, revision 8108c1f477ea07125394e8be834696f6f9b13cfe)
+2. Hyperflare / Flare v0.7.8 (NVIDIA/hyperflare-inference, Apache-2.0)
+3. Local Inference Lab hyperflare-recipes and b12x / FlashInfer SM120 kernels (Apache-2.0)
+4. BitVectorTrellis reference baselines (eidonix-ai/bvt, Apache-2.0)
+5. ExLlamaV3 / EXL3 (turboderp-org/exllamav3, MIT License) and QTIP (NeurIPS 2024)
+6. NVIDIA Nemotron open post-training and cascade prompt collections (zero ShareAlike retained)
+7. 8x NVIDIA H100 80GB SXM5 compute donated by Lambda Inc. (https://lambda.ai)

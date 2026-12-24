@@ -1,0 +1,213 @@
+{
+  "schema_version": "trellismx.v2.procedural-npk2.v3",
+  "codec_name": "procedural-npk2",
+  "display_name": "TrellisMX v2 (procedural NPK 2.0)",
+  "codec_variant": "utcvq2-direct-u4096",
+  "layout_version": "trle-v1",
+  "lock_status": "locked",
+  "locked_mode": "direct",
+  "bit_mode": "direct",
+  "bit_mode_int": 0,
+  "M_CONST": "0x61C86A4D",
+  "C_CONST": "0x85EBCA6B",
+  "m_const": 1640524365,
+  "c_const": 2246822507,
+  "sign_polarity": {
+    "direct_bit_mode_0": "u >= 128 (bit 7 == 1) is negative (0x80); u < 128 (bit 7 == 0) is positive (0x00); unused byte bit = bit 6",
+    "monokor_bit_mode_1": "u < 128 (bit 7 == 0) is negative (0x80); u >= 128 (bit 7 == 1) is positive (0x00); unused byte bit = bit 0"
+  },
+  "vector_dim": 2,
+  "tile_weights": 256,
+  "tile_steps": 128,
+  "state_bits": 12,
+  "u_states": 4096,
+  "rates": [
+    "r20",
+    "r25",
+    "r30",
+    "r35",
+    "r40"
+  ],
+  "k_step": {
+    "r20": 4,
+    "r25": 5,
+    "r30": 6,
+    "r35": 7,
+    "r40": 8
+  },
+  "l_window": {
+    "r20": 16,
+    "r25": 17,
+    "r30": 18,
+    "r35": 19,
+    "r40": 20
+  },
+  "tile_bytes": {
+    "r20": 64,
+    "r25": 80,
+    "r30": 96,
+    "r35": 112,
+    "r40": 128
+  },
+  "pal_hb16": [
+    0,
+    4,
+    4,
+    8,
+    12,
+    12,
+    16,
+    16,
+    20,
+    20,
+    24,
+    24,
+    24,
+    28,
+    28,
+    32
+  ],
+  "pal_hb16_immediates": {
+    "HB0_LO": "0x08040400",
+    "HB0_HI": "0x10100C0C",
+    "HB1_LO": "0x18181414",
+    "HB1_HI": "0x201C1C18"
+  },
+  "default_gain": {
+    "r20": 15.0317,
+    "r25": 16.1652,
+    "r30": 17.0393,
+    "r35": 18.0824,
+    "r40": 18.326
+  },
+  "gain_absorption_law": "W_hat_rot[n, k] = s0[n] * E4M3(byte); gain[r] is absorbed into FP16 per-row s0[n] and metadata default_gain is informational only; reject zero, subnormal, or non-finite s0",
+  "s0_dtype": "float16",
+  "tile_geometries": {
+    "K128": {
+      "n_tile": 64,
+      "k_tile": 128,
+      "n_atoms": 8,
+      "k_atoms": 4,
+      "warp_lanes": 32,
+      "stripe_bytes": 16,
+      "guard": "N % 64 == 0 and K % 128 == 0"
+    },
+    "K64": {
+      "n_tile": 128,
+      "k_tile": 64,
+      "n_atoms": 16,
+      "k_atoms": 2,
+      "warp_lanes": 32,
+      "stripe_bytes": 16,
+      "guard": "N % 128 == 0 and K % 64 == 0"
+    }
+  },
+  "hadamard_tp_constraint": {
+    "TP2": {
+      "intermediate_size": 1152,
+      "intermediate_hadamard": "H128",
+      "hidden_size": 5120,
+      "hidden_hadamard": "H512"
+    },
+    "TP4": {
+      "intermediate_size": 576,
+      "intermediate_hadamard": "H64",
+      "hidden_size": 5120,
+      "hidden_hadamard": "H512",
+      "note": "H128 does not divide 576 (576 / 128 = 4.5)"
+    }
+  },
+  "golden_vectors": {
+    "direct_w0": {
+      "w": 0,
+      "h": "0x85EBCA6B",
+      "e4m3_bytes": [
+        "0x9B",
+        "0x85"
+      ]
+    },
+    "direct_w1": {
+      "w": 1,
+      "h": "0xE7B434B8",
+      "e4m3_bytes": [
+        "0x9C",
+        "0x97"
+      ]
+    },
+    "monokor_w0": {
+      "w": 0,
+      "h": "0x85EBCA6B",
+      "e4m3_bytes": [
+        "0x1D",
+        "0x02"
+      ]
+    },
+    "monokor_w1": {
+      "w": 1,
+      "h": "0xE7B434B8",
+      "e4m3_bytes": [
+        "0x12",
+        "0x1B"
+      ]
+    }
+  },
+  "gpu3_verification": {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (sm_120a, 188 SMs)",
+    "cuda_toolkit": "13.2",
+    "pure_decode_sass_ops_per_8w": {
+      "direct": 30,
+      "monokor_m2": 36
+    },
+    "baseline_r25_cold_tws": {
+      "direct": 5.139,
+      "monokor_m2": 4.877,
+      "delta_pct": -5.1
+    },
+    "t256_r20_qmma_k128_cold_tws": {
+      "direct": 6.422,
+      "monokor_m2": 5.785,
+      "delta_pct": -9.92
+    },
+    "t256_r20_qmma_k64_cold_tws": {
+      "direct": 5.946,
+      "monokor_m2": 5.264,
+      "delta_pct": -11.47
+    },
+    "t256_r25_qmma_k128_cold_tws": {
+      "direct": 5.209,
+      "monokor_m2": 5.176,
+      "delta_pct": -0.63
+    },
+    "t256_r30_qmma_k128_cold_tws": {
+      "direct": 4.384,
+      "monokor_m2": 4.228,
+      "delta_pct": -3.55
+    },
+    "t256_uniform_mix_qmma_us": {
+      "direct": 3.401,
+      "monokor_m2": 3.562,
+      "delta_pct": -4.51
+    },
+    "rd_131k_sqnr_db": {
+      "direct_0x61C86A4D": {
+        "r20": 11.645,
+        "r25": 14.548,
+        "r30": 17.444,
+        "r35": 20.282,
+        "r40": 23.139
+      },
+      "monokor_0x61C86A4D": {
+        "r20": 11.672,
+        "r25": 14.571,
+        "r30": 17.486,
+        "r35": 20.339,
+        "r40": 23.15
+      }
+    },
+    "bit_exact_1m_mismatches": 0,
+    "gf2_extraction_errors": 0,
+    "qmma_m16n8k32_placement_pass": "256/256",
+    "compute_sanitizer_errors": 0
+  },
+  "lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25"
+}

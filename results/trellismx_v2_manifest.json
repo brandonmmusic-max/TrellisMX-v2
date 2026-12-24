@@ -1,0 +1,1334 @@
+{
+  "schema": "trellismx.v2.procedural-npk2.v3",
+  "display_name": "TrellisMX v2 (procedural NPK 2.0)",
+  "codec": "procedural-npk2",
+  "variant": "utcvq2-direct-u4096",
+  "bit_mode": "direct",
+  "m_const": "0x61C86A4D",
+  "c_const": "0x85EBCA6B",
+  "layout_version": "trle-v1",
+  "lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25",
+  "tile_shape": "4x64",
+  "gain_law": "absorbed-in-s0-fp16",
+  "gains_info": {
+    "r20": 15.0317,
+    "r25": 16.1652,
+    "r30": 17.0393,
+    "r35": 18.0824,
+    "r40": 18.326
+  },
+  "tp_size": 2,
+  "n_layers": 40,
+  "n_experts": 384,
+  "hidden_size": 5120,
+  "moe_intermediate_size": 2304,
+  "allocation_sha256": "69907818298226a429f29dc2a40800d9794167c281106eea6d897df41e2b48d0",
+  "target_bpw": 2.445,
+  "s0_overhead_bpw": 0.006713,
+  "achieved_payload_bpw": 2.438281,
+  "achieved_bpw": 2.444994,
+  "effective_file_bpw": 2.446981,
+  "bytes_per_rank": [
+    83133394848,
+    83133394848
+  ],
+  "trellis_bytes_per_rank": [
+    82837831680,
+    82837831680
+  ],
+  "gib_per_rank": [
+    77.424,
+    77.424
+  ],
+  "mean_sqnr_gate_db": 12.684,
+  "mean_sqnr_up_db": 12.84,
+  "mean_sqnr_down_db": 14.036,
+  "mean_h_sqnr_gate_db": 18.819,
+  "mean_h_sqnr_up_db": 17.962,
+  "mean_h_sqnr_down_db": 18.691,
+  "coupled_w2_accepted_frac": 0.0459,
+  "elapsed_total_s": 15981.11,
+  "layers": [
+    {
+      "layer": 0,
+      "payload_bpw": 2.791667,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.79838,
+      "mean_sqnr_gate_db": 13.022,
+      "mean_sqnr_up_db": 12.743,
+      "mean_sqnr_down_db": 17.855,
+      "mean_h_sqnr_gate_db": 25.019,
+      "mean_h_sqnr_up_db": 23.975,
+      "mean_h_sqnr_down_db": 25.799,
+      "coupled_w2_accepted_frac": 0.3438,
+      "elapsed_s": 660.47,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-000-rank-0.safetensors",
+          "bytes": 2378481808,
+          "trellis_bytes": 2371092480,
+          "sha256": "c929e98781431f60c98630bd5ffe6d55593b0a0939a026825041dfa5aec4d7af",
+          "content_sha256": "00def0abe61e83f3bc27b47f2016fc79f2f2e1fd94018bdfd6616a2f1413308e"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-000-rank-1.safetensors",
+          "bytes": 2378481808,
+          "trellis_bytes": 2371092480,
+          "sha256": "d3fa16d02b8f359723c1835535203b39035ea52c20b014df56c6bfc30d6b8e83",
+          "content_sha256": "36caa541f8a0d9690393bd55a4b79e151912cfde8d3827494db3149a1ef84462"
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "payload_bpw": 2.882812,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.889525,
+      "mean_sqnr_gate_db": 14.369,
+      "mean_sqnr_up_db": 14.354,
+      "mean_sqnr_down_db": 17.407,
+      "mean_h_sqnr_gate_db": 22.953,
+      "mean_h_sqnr_up_db": 22.392,
+      "mean_h_sqnr_down_db": 23.152,
+      "coupled_w2_accepted_frac": 0.0898,
+      "elapsed_s": 680.98,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-001-rank-0.safetensors",
+          "bytes": 2455896208,
+          "trellis_bytes": 2448506880,
+          "sha256": "fbe4aa74b4bd500414cce84b1673cf97e3c3930b0c860a7f0fbcba5fdba93a02",
+          "content_sha256": "c6f3cdce7b22d4e0a5b16b77a5736f75ebe58fba3a39ac6ce1c4f13309b939ec"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-001-rank-1.safetensors",
+          "bytes": 2455896208,
+          "trellis_bytes": 2448506880,
+          "sha256": "34cca77ac59134f1b617654a8abbf123e28b794fc816dc322636ffacbf2b37aa",
+          "content_sha256": "a5bcc35b489e9c52b8648a52fa3d48ec0858bad2465ca2c59f6704225ea6746a"
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "payload_bpw": 2.922309,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.929022,
+      "mean_sqnr_gate_db": 14.575,
+      "mean_sqnr_up_db": 14.613,
+      "mean_sqnr_down_db": 17.703,
+      "mean_h_sqnr_gate_db": 23.801,
+      "mean_h_sqnr_up_db": 23.249,
+      "mean_h_sqnr_down_db": 23.332,
+      "coupled_w2_accepted_frac": 0.0781,
+      "elapsed_s": 643.96,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-002-rank-0.safetensors",
+          "bytes": 2489442448,
+          "trellis_bytes": 2482053120,
+          "sha256": "dfaf7b3b780869a8451cdea0d1f44e9904945a30cc8b106551d931bae9bd791b",
+          "content_sha256": "4db63a81efea825278960a9849e8b324a3010267e9232d9f188b3f173356904e"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-002-rank-1.safetensors",
+          "bytes": 2489442448,
+          "trellis_bytes": 2482053120,
+          "sha256": "af7557942da2444204a7947fe7abd2be2046f9de8fb056aee141f77011340e7f",
+          "content_sha256": "b06cb339c121125fac8558b7b2422691f29d6165e7b23327b9909394ec53ea66"
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "payload_bpw": 2.858507,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.86522,
+      "mean_sqnr_gate_db": 14.421,
+      "mean_sqnr_up_db": 14.474,
+      "mean_sqnr_down_db": 17.132,
+      "mean_h_sqnr_gate_db": 22.53,
+      "mean_h_sqnr_up_db": 21.928,
+      "mean_h_sqnr_down_db": 22.518,
+      "coupled_w2_accepted_frac": 0.0391,
+      "elapsed_s": 645.66,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-003-rank-0.safetensors",
+          "bytes": 2435252368,
+          "trellis_bytes": 2427863040,
+          "sha256": "8c03666a6a0074cfacdc9b299a93501ba953e7459b80bc933c81744fa483ebb0",
+          "content_sha256": "8dea3fc57c8658211713a737156843b503eef63284267cb9df08419c7ba7398e"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-003-rank-1.safetensors",
+          "bytes": 2435252368,
+          "trellis_bytes": 2427863040,
+          "sha256": "ab623c28de1bd6fe00797447e26d333c74bcbd1a61116bff92f3606ebf856072",
+          "content_sha256": "ae8557b2638b90548841359c2e670e7cdbdb686f4d43d07a1ea2ae3cd66c8b49"
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "payload_bpw": 2.902778,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.909491,
+      "mean_sqnr_gate_db": 14.604,
+      "mean_sqnr_up_db": 14.611,
+      "mean_sqnr_down_db": 17.606,
+      "mean_h_sqnr_gate_db": 22.523,
+      "mean_h_sqnr_up_db": 21.903,
+      "mean_h_sqnr_down_db": 22.533,
+      "coupled_w2_accepted_frac": 0.0378,
+      "elapsed_s": 692.57,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-004-rank-0.safetensors",
+          "bytes": 2472853648,
+          "trellis_bytes": 2465464320,
+          "sha256": "295170aa652110a0f9827b1824bba5315c5aa3e5a4373717963c09fcf0fa7e08",
+          "content_sha256": "b61ff2514e7be994783d8fcac1dc1548b2b1aebeeb38051cd9e4fe2ff17fcd14"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-004-rank-1.safetensors",
+          "bytes": 2472853648,
+          "trellis_bytes": 2465464320,
+          "sha256": "05a39f4540475544662b3e529a16baaf46ad4ec192b8d3398006449f0de05bb0",
+          "content_sha256": "3e4a99345a119e73512cd2859a2f3f037d9465c9d166fcc3070b3073692432ea"
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "payload_bpw": 2.905816,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.912529,
+      "mean_sqnr_gate_db": 14.613,
+      "mean_sqnr_up_db": 14.703,
+      "mean_sqnr_down_db": 17.774,
+      "mean_h_sqnr_gate_db": 21.83,
+      "mean_h_sqnr_up_db": 21.324,
+      "mean_h_sqnr_down_db": 22.474,
+      "coupled_w2_accepted_frac": 0.0286,
+      "elapsed_s": 675.41,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-005-rank-0.safetensors",
+          "bytes": 2475434128,
+          "trellis_bytes": 2468044800,
+          "sha256": "fbed09bdfac50d9268cfb64210125c52f67d5fc1368c93466fbe723379328d2f",
+          "content_sha256": "d8428862b90259f7a8b9ec7a1f351186642260f033bc7ed8ee8e1498d57e9f3b"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-005-rank-1.safetensors",
+          "bytes": 2475434128,
+          "trellis_bytes": 2468044800,
+          "sha256": "a1ea33d632a8de1bfc370a33eefbdd3de259037ed158c0f99b67ee230d70702d",
+          "content_sha256": "63a7a3c2a6fd54ceede6e62c6e76d42bc12d37d745377cded63bb3a13169559e"
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "payload_bpw": 2.945747,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.95246,
+      "mean_sqnr_gate_db": 15.048,
+      "mean_sqnr_up_db": 15.197,
+      "mean_sqnr_down_db": 17.664,
+      "mean_h_sqnr_gate_db": 22.142,
+      "mean_h_sqnr_up_db": 21.514,
+      "mean_h_sqnr_down_db": 22.458,
+      "coupled_w2_accepted_frac": 0.0286,
+      "elapsed_s": 726.77,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-006-rank-0.safetensors",
+          "bytes": 2509349008,
+          "trellis_bytes": 2501959680,
+          "sha256": "3e2184ff0ab39b8d09f9bafcbdabb21e6754ead4a01d2452d81d0038ba2fb34f",
+          "content_sha256": "0f491e7c629114f2425b63d242cc5b151819411b1b1e4104b63d8e42b83f9fd6"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-006-rank-1.safetensors",
+          "bytes": 2509349008,
+          "trellis_bytes": 2501959680,
+          "sha256": "95818f42d597b76c13bea13e07c5868c1393e9d1bf8a6d31b22f05eedd7526c0",
+          "content_sha256": "0b9c76780f605301e092c5ba38b62a31f9d1d8cd17bcd88438c7bb134d4425f0"
+        }
+      ]
+    },
+    {
+      "layer": 7,
+      "payload_bpw": 2.950087,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.9568,
+      "mean_sqnr_gate_db": 15.11,
+      "mean_sqnr_up_db": 15.335,
+      "mean_sqnr_down_db": 17.647,
+      "mean_h_sqnr_gate_db": 21.845,
+      "mean_h_sqnr_up_db": 21.127,
+      "mean_h_sqnr_down_db": 22.477,
+      "coupled_w2_accepted_frac": 0.0208,
+      "elapsed_s": 681.55,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-007-rank-0.safetensors",
+          "bytes": 2513035408,
+          "trellis_bytes": 2505646080,
+          "sha256": "3d3231fccfedc563d4068847790c218d24daf99d6b60c0246c04aab5989522ef",
+          "content_sha256": "69ce0d431e26b311fc8f8b28aee8dbb824cb08f10d2d190aa46c1f450370fb63"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-007-rank-1.safetensors",
+          "bytes": 2513035408,
+          "trellis_bytes": 2505646080,
+          "sha256": "551a9b97ea18acdda82d3f33ce79388c5cf0bdd9a3389df87bbd54f4985afa34",
+          "content_sha256": "092e95a093283e5a33263a1f241433b1fef7845bc4b7061b4fa23bb220d2c73f"
+        }
+      ]
+    },
+    {
+      "layer": 8,
+      "payload_bpw": 2.875434,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.882147,
+      "mean_sqnr_gate_db": 14.754,
+      "mean_sqnr_up_db": 14.965,
+      "mean_sqnr_down_db": 17.169,
+      "mean_h_sqnr_gate_db": 21.14,
+      "mean_h_sqnr_up_db": 20.608,
+      "mean_h_sqnr_down_db": 21.886,
+      "coupled_w2_accepted_frac": 0.0299,
+      "elapsed_s": 643.25,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-008-rank-0.safetensors",
+          "bytes": 2449629328,
+          "trellis_bytes": 2442240000,
+          "sha256": "10ffbc59b4081e669779043cc3688d587ec05b1b8f006b77d317254f61e07084",
+          "content_sha256": "235b9a63be7dd57a521869cf25a2d937f8b061f53ef7d8a7e9eb13d44cfca99d"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-008-rank-1.safetensors",
+          "bytes": 2449629328,
+          "trellis_bytes": 2442240000,
+          "sha256": "ef9f0cc59bef3d374534c115a241a2b2837d8aab384a97a0cc85dbb35e1b6a20",
+          "content_sha256": "820f68e13bf701701d0b2e175714899c91e8dfd40b00d5b4938c29257bed86fd"
+        }
+      ]
+    },
+    {
+      "layer": 9,
+      "payload_bpw": 2.895833,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.902546,
+      "mean_sqnr_gate_db": 14.863,
+      "mean_sqnr_up_db": 15.192,
+      "mean_sqnr_down_db": 17.401,
+      "mean_h_sqnr_gate_db": 20.806,
+      "mean_h_sqnr_up_db": 20.318,
+      "mean_h_sqnr_down_db": 21.717,
+      "coupled_w2_accepted_frac": 0.0169,
+      "elapsed_s": 639.92,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-009-rank-0.safetensors",
+          "bytes": 2466955416,
+          "trellis_bytes": 2459566080,
+          "sha256": "bb844dcb4b9f83d34e203c4838b2d1c8dd8c1779144d06bf4532774381cb3de6",
+          "content_sha256": "0e5bfccf51d0319083ac2e0476cb76cfbdf6ac6eb0c879f72290c1369fef71f1"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-009-rank-1.safetensors",
+          "bytes": 2466955416,
+          "trellis_bytes": 2459566080,
+          "sha256": "8feac3d42bc6fd4fcb9d64233d6dfb9e16309c3c91553f96d97418312c9c6b0d",
+          "content_sha256": "e1ba0408a46594e7370855dac106dfd67a21428ffb9b16c7f4f702feb063a777"
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "payload_bpw": 2.811632,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.818345,
+      "mean_sqnr_gate_db": 14.461,
+      "mean_sqnr_up_db": 14.851,
+      "mean_sqnr_down_db": 16.813,
+      "mean_h_sqnr_gate_db": 20.215,
+      "mean_h_sqnr_up_db": 19.927,
+      "mean_h_sqnr_down_db": 20.82,
+      "coupled_w2_accepted_frac": 0.013,
+      "elapsed_s": 580.95,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-010-rank-0.safetensors",
+          "bytes": 2395439256,
+          "trellis_bytes": 2388049920,
+          "sha256": "60619df31e549d09c1f01df66efd505b84bd4281cfbb95bd4ffa1432457616fa",
+          "content_sha256": "bab087074e5f3487a4ed9ebc9e3537bdd431420504b12f50d63793af031b5ae3"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-010-rank-1.safetensors",
+          "bytes": 2395439256,
+          "trellis_bytes": 2388049920,
+          "sha256": "fbfc2783d1707246c8153907cc91e33d5ef2d005e981657e9107b978edbbbc4f",
+          "content_sha256": "a61f9e414b13c08c802d4114af9678df8815052f0c21fa436be2df70950cee7c"
+        }
+      ]
+    },
+    {
+      "layer": 11,
+      "payload_bpw": 2.891493,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.898206,
+      "mean_sqnr_gate_db": 15.017,
+      "mean_sqnr_up_db": 15.413,
+      "mean_sqnr_down_db": 17.233,
+      "mean_h_sqnr_gate_db": 20.508,
+      "mean_h_sqnr_up_db": 20.05,
+      "mean_h_sqnr_down_db": 20.882,
+      "coupled_w2_accepted_frac": 0.0,
+      "elapsed_s": 575.36,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-011-rank-0.safetensors",
+          "bytes": 2463269016,
+          "trellis_bytes": 2455879680,
+          "sha256": "17edf0b646365f15b574dba2ea1413be988e8c5fc5a704bfbe06c5ec438f3765",
+          "content_sha256": "ba59e63a92e6417e00d9770e9df25fc2d0c238102255a06b655bebbfaf87c0fb"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-011-rank-1.safetensors",
+          "bytes": 2463269016,
+          "trellis_bytes": 2455879680,
+          "sha256": "d46b195878634eee029c866f07f6c789bb296472fb4742c0edd9b6e45da20ae3",
+          "content_sha256": "1b633b555ca8b56bdd478a1e17991a97fdd3dbee5e1ac4a956dfe6cef87c117d"
+        }
+      ]
+    },
+    {
+      "layer": 12,
+      "payload_bpw": 2.811632,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.818345,
+      "mean_sqnr_gate_db": 14.522,
+      "mean_sqnr_up_db": 14.913,
+      "mean_sqnr_down_db": 16.798,
+      "mean_h_sqnr_gate_db": 20.234,
+      "mean_h_sqnr_up_db": 19.874,
+      "mean_h_sqnr_down_db": 20.491,
+      "coupled_w2_accepted_frac": 0.0104,
+      "elapsed_s": 584.72,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-012-rank-0.safetensors",
+          "bytes": 2395439256,
+          "trellis_bytes": 2388049920,
+          "sha256": "df627ea8e8b932831de22e8480fcd1a79433435a02d3c8fd284baa8f7ba26a63",
+          "content_sha256": "27169191b2b0d63fd3900b37218a3c01691bd5ab41732a30212f56cdf79d2a96"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-012-rank-1.safetensors",
+          "bytes": 2395439256,
+          "trellis_bytes": 2388049920,
+          "sha256": "1b6799e837586d5e84a8bfd598620a1c08ab19af0a91c5161ad9e81c2057ef1d",
+          "content_sha256": "75fed5c9ad0104c39998e429a08fa763180fce5ffc2e4c2ddaebf9acacdd74fc"
+        }
+      ]
+    },
+    {
+      "layer": 13,
+      "payload_bpw": 2.807726,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.814439,
+      "mean_sqnr_gate_db": 14.321,
+      "mean_sqnr_up_db": 15.018,
+      "mean_sqnr_down_db": 16.836,
+      "mean_h_sqnr_gate_db": 20.152,
+      "mean_h_sqnr_up_db": 19.98,
+      "mean_h_sqnr_down_db": 20.511,
+      "coupled_w2_accepted_frac": 0.013,
+      "elapsed_s": 563.77,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-013-rank-0.safetensors",
+          "bytes": 2392121496,
+          "trellis_bytes": 2384732160,
+          "sha256": "696af50e8e9eed85cf9d3598e34ebe211be2f3fa145e394bdcbd6cefa96ca7bf",
+          "content_sha256": "c91b760d1850dcb91d14e1e747e629605f43b10701cef6aa213e7096dde34760"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-013-rank-1.safetensors",
+          "bytes": 2392121496,
+          "trellis_bytes": 2384732160,
+          "sha256": "10f30012b60e16f9ce866a4ad60be35c3e93e3ae20ba0257e4ae29eb0c6b53db",
+          "content_sha256": "0756a2b970a9198fb4c3d1741d43821607859034ffd4d257cea1d9ad1072f29d"
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "payload_bpw": 2.653646,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.660359,
+      "mean_sqnr_gate_db": 13.527,
+      "mean_sqnr_up_db": 14.069,
+      "mean_sqnr_down_db": 15.616,
+      "mean_h_sqnr_gate_db": 19.742,
+      "mean_h_sqnr_up_db": 19.538,
+      "mean_h_sqnr_down_db": 19.949,
+      "coupled_w2_accepted_frac": 0.0378,
+      "elapsed_s": 559.38,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-014-rank-0.safetensors",
+          "bytes": 2261254304,
+          "trellis_bytes": 2253864960,
+          "sha256": "cc1213ace1c1a3f9dc939f2b0617dd98a08d01c641af2ab455c7cd2362e83ced",
+          "content_sha256": "c6122c0078f495ae2b30d5b2b3612882834b3cd1a5c49e1173ddfc9481337fa2"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-014-rank-1.safetensors",
+          "bytes": 2261254304,
+          "trellis_bytes": 2253864960,
+          "sha256": "744b1bd8194dfda8b7cb664f52f1a741352227c5ceffaf222096ee5e9f55b564",
+          "content_sha256": "05f9010dc86daa3c34e7cf701bcc85865df7fb7e801cb3ba8d0d5cddce03da3a"
+        }
+      ]
+    },
+    {
+      "layer": 15,
+      "payload_bpw": 2.599826,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.606539,
+      "mean_sqnr_gate_db": 13.789,
+      "mean_sqnr_up_db": 13.715,
+      "mean_sqnr_down_db": 14.94,
+      "mean_h_sqnr_gate_db": 19.486,
+      "mean_h_sqnr_up_db": 17.803,
+      "mean_h_sqnr_down_db": 19.745,
+      "coupled_w2_accepted_frac": 0.0807,
+      "elapsed_s": 437.04,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-015-rank-0.safetensors",
+          "bytes": 2215542936,
+          "trellis_bytes": 2208153600,
+          "sha256": "7d813b6bd686c3264bc9b9976ba559c8b7f965d50d31ac813e525e8034660317",
+          "content_sha256": "fd7bf9a795466f3e1d8437ece2f96d6dffc78c9819cedf2124299c0c58d8aa93"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-015-rank-1.safetensors",
+          "bytes": 2215542936,
+          "trellis_bytes": 2208153600,
+          "sha256": "60a82a7265869e66840436e8b3588f6bff617ad284c1a61acb6b8ed7457fd231",
+          "content_sha256": "ac7e52936c816a93cc9fe34008845f0e5da61d4c54f422ed82e5ea85f985d1a8"
+        }
+      ]
+    },
+    {
+      "layer": 16,
+      "payload_bpw": 2.549479,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.556192,
+      "mean_sqnr_gate_db": 12.963,
+      "mean_sqnr_up_db": 13.543,
+      "mean_sqnr_down_db": 15.066,
+      "mean_h_sqnr_gate_db": 18.895,
+      "mean_h_sqnr_up_db": 18.605,
+      "mean_h_sqnr_down_db": 19.017,
+      "coupled_w2_accepted_frac": 0.0273,
+      "elapsed_s": 493.97,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-016-rank-0.safetensors",
+          "bytes": 2172780696,
+          "trellis_bytes": 2165391360,
+          "sha256": "febdf0ea7430cf6e03793af4e733ff9bdb416d7692451e9353525d6eae854088",
+          "content_sha256": "5ed26cb9b5c1e91d9b96866ea55c453c8f097a487ee5b6366528961bd304fe18"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-016-rank-1.safetensors",
+          "bytes": 2172780696,
+          "trellis_bytes": 2165391360,
+          "sha256": "886ef15faa15d33305f0114e1649f90f7a32143e798df3e8372984ed9122bd7b",
+          "content_sha256": "5fa4aee0696a9cf3feb0c1d2da44b4fa631336f92b48223a407bb229321d62e7"
+        }
+      ]
+    },
+    {
+      "layer": 17,
+      "payload_bpw": 2.49566,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.502373,
+      "mean_sqnr_gate_db": 12.862,
+      "mean_sqnr_up_db": 13.345,
+      "mean_sqnr_down_db": 14.688,
+      "mean_h_sqnr_gate_db": 18.217,
+      "mean_h_sqnr_up_db": 17.748,
+      "mean_h_sqnr_down_db": 18.241,
+      "coupled_w2_accepted_frac": 0.0091,
+      "elapsed_s": 387.53,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-017-rank-0.safetensors",
+          "bytes": 2127069344,
+          "trellis_bytes": 2119680000,
+          "sha256": "cd1c5984099c250739b5d23ff204a6ccc12ba3510c73aa7d13ad0dd9a03f7d53",
+          "content_sha256": "4a5af89cec4f9472f54f82b769074668e1a4cbfab8d126ada5012621175fe831"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-017-rank-1.safetensors",
+          "bytes": 2127069344,
+          "trellis_bytes": 2119680000,
+          "sha256": "5d842a95a5dfd3292376f91caac3dc6dbdae7c7ce4ed65ba9c35ba51dd6707b5",
+          "content_sha256": "a22b719b08078bb1e324fa4756534f8eceadb9557c270d51473a2b872f7e07fa"
+        }
+      ]
+    },
+    {
+      "layer": 18,
+      "payload_bpw": 2.467448,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.474161,
+      "mean_sqnr_gate_db": 12.724,
+      "mean_sqnr_up_db": 13.131,
+      "mean_sqnr_down_db": 14.378,
+      "mean_h_sqnr_gate_db": 18.479,
+      "mean_h_sqnr_up_db": 17.89,
+      "mean_h_sqnr_down_db": 18.334,
+      "coupled_w2_accepted_frac": 0.0169,
+      "elapsed_s": 388.07,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-018-rank-0.safetensors",
+          "bytes": 2103107728,
+          "trellis_bytes": 2095718400,
+          "sha256": "2d84f4a3b099d1d9f24bd7a6a7ccb8b292855afb7427f913d474b7a6b7fe1f4f",
+          "content_sha256": "42d6d65704f34e0be6c2739d5511f1db95997e9cea65dbebc872c5c943d154b7"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-018-rank-1.safetensors",
+          "bytes": 2103107728,
+          "trellis_bytes": 2095718400,
+          "sha256": "c884bbff86cb6dfc34841f08125725f3af896fb607fdfe86a92b0d21eb40abfb",
+          "content_sha256": "b2aa8cc45417172d5293f56e2f4b22158321c1d29b1473cbd5cbb9cd87c868ab"
+        }
+      ]
+    },
+    {
+      "layer": 19,
+      "payload_bpw": 2.520399,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.527112,
+      "mean_sqnr_gate_db": 12.712,
+      "mean_sqnr_up_db": 13.201,
+      "mean_sqnr_down_db": 15.091,
+      "mean_h_sqnr_gate_db": 18.534,
+      "mean_h_sqnr_up_db": 18.21,
+      "mean_h_sqnr_down_db": 19.676,
+      "coupled_w2_accepted_frac": 0.0273,
+      "elapsed_s": 399.34,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-019-rank-0.safetensors",
+          "bytes": 2148081808,
+          "trellis_bytes": 2140692480,
+          "sha256": "eafe9ea2f5776162dbd6345ebcf2be2c7d0744eff7b4a57f77625043eaa1b932",
+          "content_sha256": "346d1fda0ad974afd832630c4ca7b07660960a188d6916298ffba9482715db84"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-019-rank-1.safetensors",
+          "bytes": 2148081808,
+          "trellis_bytes": 2140692480,
+          "sha256": "f0d8d4070fe60776164ab0dcfaacc5087e5ee167cbd5c7a39329569deb35830f",
+          "content_sha256": "4dc3e587cc5eef5ad079aca66de5a5be39d5da7568d73153ba9aaeb3f18f38d9"
+        }
+      ]
+    },
+    {
+      "layer": 20,
+      "payload_bpw": 2.279514,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.286227,
+      "mean_sqnr_gate_db": 11.693,
+      "mean_sqnr_up_db": 11.973,
+      "mean_sqnr_down_db": 13.122,
+      "mean_h_sqnr_gate_db": 17.776,
+      "mean_h_sqnr_up_db": 17.2,
+      "mean_h_sqnr_down_db": 17.391,
+      "coupled_w2_accepted_frac": 0.0182,
+      "elapsed_s": 283.95,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-020-rank-0.safetensors",
+          "bytes": 1943486616,
+          "trellis_bytes": 1936097280,
+          "sha256": "85dba7c5e6848b9edf5d411fbd8675b428cb477fb1ab16a64d808fec9c96eff9",
+          "content_sha256": "97b7f16bb63069e810d1912b8ca217b1c5ca0531ec7f0bb52693b04fddc42cda"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-020-rank-1.safetensors",
+          "bytes": 1943486616,
+          "trellis_bytes": 1936097280,
+          "sha256": "0ab46fff8656b6b6abf2ee502a3781d65945f421cb705579c42dccfa584de5b5",
+          "content_sha256": "5ae7a8c7c28577d87fe18104d03b5d469368f93246b9157246240bd998d62ca9"
+        }
+      ]
+    },
+    {
+      "layer": 21,
+      "payload_bpw": 2.214844,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.221557,
+      "mean_sqnr_gate_db": 11.61,
+      "mean_sqnr_up_db": 11.763,
+      "mean_sqnr_down_db": 12.512,
+      "mean_h_sqnr_gate_db": 17.112,
+      "mean_h_sqnr_up_db": 16.229,
+      "mean_h_sqnr_down_db": 16.67,
+      "coupled_w2_accepted_frac": 0.0221,
+      "elapsed_s": 288.79,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-021-rank-0.safetensors",
+          "bytes": 1888559248,
+          "trellis_bytes": 1881169920,
+          "sha256": "7bafbe7b9c48a377c2d4160078ac4f0ef4f21d2c1088e5d0dc978e968c7f6304",
+          "content_sha256": "4a5645da1512c28c02b819d7b6b72674feac5bd1718f71493897668e1f6bf820"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-021-rank-1.safetensors",
+          "bytes": 1888559248,
+          "trellis_bytes": 1881169920,
+          "sha256": "258705bbe0dc7153287418280fe81bda9da5e1c9906b2fed57cdf07b9310ef6b",
+          "content_sha256": "fa163151d3427286e8e93548509528b598f7f2db946304b8b1434de42e289511"
+        }
+      ]
+    },
+    {
+      "layer": 22,
+      "payload_bpw": 2.184028,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.190741,
+      "mean_sqnr_gate_db": 11.515,
+      "mean_sqnr_up_db": 11.675,
+      "mean_sqnr_down_db": 12.297,
+      "mean_h_sqnr_gate_db": 16.83,
+      "mean_h_sqnr_up_db": 15.816,
+      "mean_h_sqnr_down_db": 16.3,
+      "coupled_w2_accepted_frac": 0.0104,
+      "elapsed_s": 249.17,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-022-rank-0.safetensors",
+          "bytes": 1862385808,
+          "trellis_bytes": 1854996480,
+          "sha256": "67c8f2524046e9421230290821ab064b048197fdb0c09f3bd2c0cb18677b2d20",
+          "content_sha256": "a96aaa0a545dc530ca979fb417e0d8fcc670e25888bc61daad5341afd8dc8892"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-022-rank-1.safetensors",
+          "bytes": 1862385808,
+          "trellis_bytes": 1854996480,
+          "sha256": "77dbf4f1db1573852c05e8117851cfb82d509ba535e6a89bec70244c51fec3ec",
+          "content_sha256": "3828fefc8961e54aed3494336b5e00473e76ea980e6b144b3a31d1793a85472e"
+        }
+      ]
+    },
+    {
+      "layer": 23,
+      "payload_bpw": 2.164931,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.171644,
+      "mean_sqnr_gate_db": 11.399,
+      "mean_sqnr_up_db": 11.514,
+      "mean_sqnr_down_db": 12.266,
+      "mean_h_sqnr_gate_db": 16.286,
+      "mean_h_sqnr_up_db": 15.264,
+      "mean_h_sqnr_down_db": 16.69,
+      "coupled_w2_accepted_frac": 0.0091,
+      "elapsed_s": 239.44,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-023-rank-0.safetensors",
+          "bytes": 1846165136,
+          "trellis_bytes": 1838776320,
+          "sha256": "fd0f502f5288c1726a30688edb11b43c6c2e27dc3f4632afd32c66d217d0fc5f",
+          "content_sha256": "acdd2771b25e81d9f9b42f94f3f683798a316f0763fc0ebef2acab558d823e33"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-023-rank-1.safetensors",
+          "bytes": 1846165136,
+          "trellis_bytes": 1838776320,
+          "sha256": "279c7bff9b092b1cb78fa8e15d1360fddedddd75fd2a96426713896b4b69e7c0",
+          "content_sha256": "eaedd539ba531e30c08d58f4b4e22850d755af2a4341e62f801532da4f8207e1"
+        }
+      ]
+    },
+    {
+      "layer": 24,
+      "payload_bpw": 2.147135,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.153848,
+      "mean_sqnr_gate_db": 11.245,
+      "mean_sqnr_up_db": 11.36,
+      "mean_sqnr_down_db": 12.113,
+      "mean_h_sqnr_gate_db": 16.639,
+      "mean_h_sqnr_up_db": 15.629,
+      "mean_h_sqnr_down_db": 16.366,
+      "coupled_w2_accepted_frac": 0.0091,
+      "elapsed_s": 239.77,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-024-rank-0.safetensors",
+          "bytes": 1831050896,
+          "trellis_bytes": 1823662080,
+          "sha256": "e77210cc9b4cda12d6a89d74a5123fc2efac1976638714c7200c90988309dc83",
+          "content_sha256": "90a3c1766501a545dfb56d23368b21b45b52577177864420b5b93bbdff2aca3e"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-024-rank-1.safetensors",
+          "bytes": 1831050896,
+          "trellis_bytes": 1823662080,
+          "sha256": "50e7f87b678e8d61ab7681e58859ee488acc5777f21ef96dc64c7d5a39633793",
+          "content_sha256": "11730c258d20df087ed75047ddcf949ad3ccee927be525da1e8462d3a7a4a437"
+        }
+      ]
+    },
+    {
+      "layer": 25,
+      "payload_bpw": 2.136285,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.142998,
+      "mean_sqnr_gate_db": 11.317,
+      "mean_sqnr_up_db": 11.364,
+      "mean_sqnr_down_db": 11.824,
+      "mean_h_sqnr_gate_db": 16.442,
+      "mean_h_sqnr_up_db": 15.3,
+      "mean_h_sqnr_down_db": 16.399,
+      "coupled_w2_accepted_frac": 0.013,
+      "elapsed_s": 225.78,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-025-rank-0.safetensors",
+          "bytes": 1821834904,
+          "trellis_bytes": 1814446080,
+          "sha256": "63a1d59879774654a245d1d4414d484650cc9e9d6acc462d54eaa97638a0b9dc",
+          "content_sha256": "6cfc686b7f198150298a1628135c53273bf7374c778f83e1b23f88541d9edb20"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-025-rank-1.safetensors",
+          "bytes": 1821834904,
+          "trellis_bytes": 1814446080,
+          "sha256": "781028a1a0c8967d7517e64c7363f430d3216039ca4753234d1b619216038bc9",
+          "content_sha256": "7225988e69267f0809a86832d4e85b88588db8d42d318c14088cc38f05d24470"
+        }
+      ]
+    },
+    {
+      "layer": 26,
+      "payload_bpw": 2.115885,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.122598,
+      "mean_sqnr_gate_db": 11.421,
+      "mean_sqnr_up_db": 11.438,
+      "mean_sqnr_down_db": 11.597,
+      "mean_h_sqnr_gate_db": 16.067,
+      "mean_h_sqnr_up_db": 14.671,
+      "mean_h_sqnr_down_db": 15.712,
+      "coupled_w2_accepted_frac": 0.0052,
+      "elapsed_s": 221.22,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-026-rank-0.safetensors",
+          "bytes": 1804509328,
+          "trellis_bytes": 1797120000,
+          "sha256": "6ff200a0c2782547924acbba851ea1ca37c0b74fde9de2112ed2d4c947566cc7",
+          "content_sha256": "7560443916b27a830401a93d2b3906c91e4fe7d1644c94396a30e05f1d24cc88"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-026-rank-1.safetensors",
+          "bytes": 1804509328,
+          "trellis_bytes": 1797120000,
+          "sha256": "fa82593b740859f8a5fa6b5567cfec3f2b52eb8b2fcf3c900ec82d7950812486",
+          "content_sha256": "b148a49030fc3b54dd8254f376bbef10b0929138e8f16604190896118074ac2d"
+        }
+      ]
+    },
+    {
+      "layer": 27,
+      "payload_bpw": 2.09375,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.100463,
+      "mean_sqnr_gate_db": 11.305,
+      "mean_sqnr_up_db": 11.322,
+      "mean_sqnr_down_db": 11.507,
+      "mean_h_sqnr_gate_db": 15.674,
+      "mean_h_sqnr_up_db": 14.4,
+      "mean_h_sqnr_down_db": 15.378,
+      "coupled_w2_accepted_frac": 0.0156,
+      "elapsed_s": 215.72,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-027-rank-0.safetensors",
+          "bytes": 1785708168,
+          "trellis_bytes": 1778319360,
+          "sha256": "1b42e37b7abb614beb750d2a092ce117e3a478b09c537e914af75ab22b506c03",
+          "content_sha256": "b8d04730c2130c36ce121fff46b9fed1de38dff605d283256bbeab162074ef60"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-027-rank-1.safetensors",
+          "bytes": 1785708168,
+          "trellis_bytes": 1778319360,
+          "sha256": "d3678b04cfa172d4dfa64629cd6a1e43547179980aaad52190189f63b601048c",
+          "content_sha256": "085edcb1a31a84833fe9798f8336ab47bdce2f629cc2cdf15d5c6836e87c2a08"
+        }
+      ]
+    },
+    {
+      "layer": 28,
+      "payload_bpw": 2.092448,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.099161,
+      "mean_sqnr_gate_db": 11.254,
+      "mean_sqnr_up_db": 11.256,
+      "mean_sqnr_down_db": 11.374,
+      "mean_h_sqnr_gate_db": 16.063,
+      "mean_h_sqnr_up_db": 14.882,
+      "mean_h_sqnr_down_db": 15.785,
+      "coupled_w2_accepted_frac": 0.0326,
+      "elapsed_s": 202.97,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-028-rank-0.safetensors",
+          "bytes": 1784602760,
+          "trellis_bytes": 1777213440,
+          "sha256": "cbf862bea0e2262f3a7cf7af839d125aa15f06bc48e5f8c241744da4a63a1f5b",
+          "content_sha256": "183348b1db6a461dad1e99ba1a98da7ee0ffc1d7fba644c86f09b5e649f7d7af"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-028-rank-1.safetensors",
+          "bytes": 1784602760,
+          "trellis_bytes": 1777213440,
+          "sha256": "e0a633c2ac86bdcc370a0561033ae914061c1021caa5edd84ccd5c60819a95ef",
+          "content_sha256": "0cedb108c91375ace561327017a1de5bf2d8ee66429dfc9a6a70733acf5bdda6"
+        }
+      ]
+    },
+    {
+      "layer": 29,
+      "payload_bpw": 2.088542,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.095255,
+      "mean_sqnr_gate_db": 11.346,
+      "mean_sqnr_up_db": 11.363,
+      "mean_sqnr_down_db": 11.226,
+      "mean_h_sqnr_gate_db": 15.951,
+      "mean_h_sqnr_up_db": 14.708,
+      "mean_h_sqnr_down_db": 15.534,
+      "coupled_w2_accepted_frac": 0.0273,
+      "elapsed_s": 201.54,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-029-rank-0.safetensors",
+          "bytes": 1781284232,
+          "trellis_bytes": 1773895680,
+          "sha256": "df3d654bacc6610b18618327480b1e535db72cd1586b3a38546ca4d32d384fd1",
+          "content_sha256": "054e2cff79d09a54d17220bb346b21e767deff21aeb9bab24b6dd591c62510a3"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-029-rank-1.safetensors",
+          "bytes": 1781284232,
+          "trellis_bytes": 1773895680,
+          "sha256": "ba0fdff957ba3e807ff708b19dc22496da5d8d2dc4801b4db502b547a37b818d",
+          "content_sha256": "836a24ea31be9fef9d68739be63e35cc45fe8ef99f30cc3a051b9cdf17202974"
+        }
+      ]
+    },
+    {
+      "layer": 30,
+      "payload_bpw": 2.073785,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.080498,
+      "mean_sqnr_gate_db": 11.269,
+      "mean_sqnr_up_db": 11.301,
+      "mean_sqnr_down_db": 11.113,
+      "mean_h_sqnr_gate_db": 15.742,
+      "mean_h_sqnr_up_db": 14.534,
+      "mean_h_sqnr_down_db": 15.288,
+      "coupled_w2_accepted_frac": 0.0156,
+      "elapsed_s": 209.63,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-030-rank-0.safetensors",
+          "bytes": 1768751248,
+          "trellis_bytes": 1761361920,
+          "sha256": "62219c477b54a64977f38e46ef5d459c11a7630926b05b992e9440bf1dc46cde",
+          "content_sha256": "a63789bb43b23a20cc599313aa40f099e37e9c5695fedb3140384500f67895d7"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-030-rank-1.safetensors",
+          "bytes": 1768751248,
+          "trellis_bytes": 1761361920,
+          "sha256": "c1e41077c5693ec1499a91b0a354efad328adb2477b6d5819633ecd429f1e73b",
+          "content_sha256": "abe4ac10bb5f6e1c52aad47c3cf81f0aea1c8417c76989421a0a32fa3ac5dafc"
+        }
+      ]
+    },
+    {
+      "layer": 31,
+      "payload_bpw": 2.056858,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.063571,
+      "mean_sqnr_gate_db": 11.236,
+      "mean_sqnr_up_db": 11.231,
+      "mean_sqnr_down_db": 11.016,
+      "mean_h_sqnr_gate_db": 16.28,
+      "mean_h_sqnr_up_db": 14.462,
+      "mean_h_sqnr_down_db": 15.129,
+      "coupled_w2_accepted_frac": 0.0169,
+      "elapsed_s": 194.04,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-031-rank-0.safetensors",
+          "bytes": 1754373776,
+          "trellis_bytes": 1746984960,
+          "sha256": "1dfd4902a8260e78d23f3b7df8ee1c55224c3a7b697c6baca8d8e28a3caf21f2",
+          "content_sha256": "207502f8b8c1a1fd2db496fd56871817c19224795af2ce20c5ed76a981cb9f01"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-031-rank-1.safetensors",
+          "bytes": 1754373776,
+          "trellis_bytes": 1746984960,
+          "sha256": "83fe764b7a44e8f8e2e3bb1dacdd34e90465041c6b16ae86803514366ebbd088",
+          "content_sha256": "d2de9c4d1baa21889bbc6c00a12e639bbf588b7a03dcb50bc7dc569cf0fc57a3"
+        }
+      ]
+    },
+    {
+      "layer": 32,
+      "payload_bpw": 2.050781,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.057494,
+      "mean_sqnr_gate_db": 11.168,
+      "mean_sqnr_up_db": 11.2,
+      "mean_sqnr_down_db": 10.98,
+      "mean_h_sqnr_gate_db": 15.806,
+      "mean_h_sqnr_up_db": 14.502,
+      "mean_h_sqnr_down_db": 14.931,
+      "coupled_w2_accepted_frac": 0.0208,
+      "elapsed_s": 189.01,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-032-rank-0.safetensors",
+          "bytes": 1749212296,
+          "trellis_bytes": 1741824000,
+          "sha256": "efe322879cdaad16fc50303618a95a34f50906009cd3ff08f7fd0243e8a12561",
+          "content_sha256": "eca7fe1f8091962377b5dece47a788eb4ffeb4bc545b40badf87126e657e3e8d"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-032-rank-1.safetensors",
+          "bytes": 1749212296,
+          "trellis_bytes": 1741824000,
+          "sha256": "93077e5099b539a5c31464771993a3f19e601d49240bfdd60be264b517f3c135",
+          "content_sha256": "80713f6e4b0541bd563234ebec03082edef5b2a2c38683c0a44ea8c0e4a8cbe0"
+        }
+      ]
+    },
+    {
+      "layer": 33,
+      "payload_bpw": 2.046441,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.053154,
+      "mean_sqnr_gate_db": 11.119,
+      "mean_sqnr_up_db": 11.136,
+      "mean_sqnr_down_db": 10.907,
+      "mean_h_sqnr_gate_db": 16.213,
+      "mean_h_sqnr_up_db": 14.816,
+      "mean_h_sqnr_down_db": 15.14,
+      "coupled_w2_accepted_frac": 0.026,
+      "elapsed_s": 199.24,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-033-rank-0.safetensors",
+          "bytes": 1745526920,
+          "trellis_bytes": 1738137600,
+          "sha256": "7bfa24f72853562dec50b4bad0bb9d5c9419b1ca8a12b03da5f1858df6e4e95e",
+          "content_sha256": "0620c50afd76d4604d1af8d67d8ad61c18b483654207164d1f3b44fe3d93f3b6"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-033-rank-1.safetensors",
+          "bytes": 1745526920,
+          "trellis_bytes": 1738137600,
+          "sha256": "11fd7b0f9c83ae7c614576f0fd9f75bf23c55a643317add516849a62d49e3ea5",
+          "content_sha256": "1029280abac20615e4e30aa046dfeddd67a06ee363399a32c8a8712f498df06e"
+        }
+      ]
+    },
+    {
+      "layer": 34,
+      "payload_bpw": 2.037326,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.044039,
+      "mean_sqnr_gate_db": 11.02,
+      "mean_sqnr_up_db": 11.029,
+      "mean_sqnr_down_db": 10.924,
+      "mean_h_sqnr_gate_db": 16.362,
+      "mean_h_sqnr_up_db": 14.846,
+      "mean_h_sqnr_down_db": 15.433,
+      "coupled_w2_accepted_frac": 0.0052,
+      "elapsed_s": 180.86,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-034-rank-0.safetensors",
+          "bytes": 1737784208,
+          "trellis_bytes": 1730396160,
+          "sha256": "bc7aa023fd11a6a0c0de83f6f9e8d7aa9ced8a6ed818406fa1a2d3a56ae47341",
+          "content_sha256": "6791af339b43ea39ba6b7f437aa34f281c3c97cd448dc08f3411692975510eda"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-034-rank-1.safetensors",
+          "bytes": 1737784208,
+          "trellis_bytes": 1730396160,
+          "sha256": "948a96b36b5b032dc4ab0b775e2ce9e0eb7f9f06254f0a7d01123763afc72bd0",
+          "content_sha256": "b5e1e4a5ed649215ae53c58d2c3eff1993aad7c8f52b6363105d899f02cf1319"
+        }
+      ]
+    },
+    {
+      "layer": 35,
+      "payload_bpw": 2.033854,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.040567,
+      "mean_sqnr_gate_db": 11.055,
+      "mean_sqnr_up_db": 11.064,
+      "mean_sqnr_down_db": 10.752,
+      "mean_h_sqnr_gate_db": 17.85,
+      "mean_h_sqnr_up_db": 15.43,
+      "mean_h_sqnr_down_db": 15.787,
+      "coupled_w2_accepted_frac": 0.0417,
+      "elapsed_s": 186.75,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-035-rank-0.safetensors",
+          "bytes": 1734835336,
+          "trellis_bytes": 1727447040,
+          "sha256": "a7980dfba9e81b16806d8e972e8f4e81cedd25ac275eb43a07d511ffbce9d633",
+          "content_sha256": "a1382e41596b6d29711e89714f5ff687621690514915832a7b6d19e77133c7bb"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-035-rank-1.safetensors",
+          "bytes": 1734835336,
+          "trellis_bytes": 1727447040,
+          "sha256": "06955b9dc944cc2105717d48a863c56e5fe273f6a241cb4c94ecde2d704b93e2",
+          "content_sha256": "b99d8fad7cf2ad3f488c9bd93485dcac29886b49fa855856d7f3380a91fdead6"
+        }
+      ]
+    },
+    {
+      "layer": 36,
+      "payload_bpw": 2.02474,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.031453,
+      "mean_sqnr_gate_db": 10.945,
+      "mean_sqnr_up_db": 10.939,
+      "mean_sqnr_down_db": 10.644,
+      "mean_h_sqnr_gate_db": 17.606,
+      "mean_h_sqnr_up_db": 15.855,
+      "mean_h_sqnr_down_db": 15.685,
+      "coupled_w2_accepted_frac": 0.0846,
+      "elapsed_s": 190.65,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-036-rank-0.safetensors",
+          "bytes": 1727094144,
+          "trellis_bytes": 1719705600,
+          "sha256": "1214d46c04a07a87670a7f7aff544321e4e8aa233a8ebbddb5c325aa074ad782",
+          "content_sha256": "6a16e703a1211a06c8b9ddbee482a85339c847511d0bb84348180c7d53d83eea"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-036-rank-1.safetensors",
+          "bytes": 1727094144,
+          "trellis_bytes": 1719705600,
+          "sha256": "2fe9c1408b0bf464e8fd5a061d0541cf0dc1302b537b36610b5f4319f42925c0",
+          "content_sha256": "97e32c4aff97f97d3fb845bf69a0e4b3efffc713e1d05cadb06c6d58bbfddc5d"
+        }
+      ]
+    },
+    {
+      "layer": 37,
+      "payload_bpw": 2.028646,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.035359,
+      "mean_sqnr_gate_db": 10.996,
+      "mean_sqnr_up_db": 11.005,
+      "mean_sqnr_down_db": 10.604,
+      "mean_h_sqnr_gate_db": 17.567,
+      "mean_h_sqnr_up_db": 16.144,
+      "mean_h_sqnr_down_db": 15.906,
+      "coupled_w2_accepted_frac": 0.1003,
+      "elapsed_s": 196.28,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-037-rank-0.safetensors",
+          "bytes": 1730412168,
+          "trellis_bytes": 1723023360,
+          "sha256": "7090c80232282b1e3cd02b61d77b62d6cf70bbcabb11c0a52be06fe55d69cabe",
+          "content_sha256": "bbd4179ed898a0f76e63c47047555425e5ba8ffe6d6b3516cf6c42a73545c2b5"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-037-rank-1.safetensors",
+          "bytes": 1730412168,
+          "trellis_bytes": 1723023360,
+          "sha256": "e9c0acc4d473b22365028907b02b557944a7c4cd805f6be59a045c167d404e08",
+          "content_sha256": "2ef83ab067452f8b35663b49ca4d91d3827a8879f298bd963610c18988fcfebb"
+        }
+      ]
+    },
+    {
+      "layer": 38,
+      "payload_bpw": 2.06033,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.067043,
+      "mean_sqnr_gate_db": 11.118,
+      "mean_sqnr_up_db": 11.15,
+      "mean_sqnr_down_db": 10.934,
+      "mean_h_sqnr_gate_db": 17.495,
+      "mean_h_sqnr_up_db": 17.362,
+      "mean_h_sqnr_down_db": 17.049,
+      "coupled_w2_accepted_frac": 0.1133,
+      "elapsed_s": 190.21,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-038-rank-0.safetensors",
+          "bytes": 1757322128,
+          "trellis_bytes": 1749934080,
+          "sha256": "c19fd21f7962574f4807433d3297c2d26fb9feeb2113199e75f4c210719c75ff",
+          "content_sha256": "12864274b470ded1a5d0baff0c17e6bcf20d15cc446c62a57fafe72708db9416"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-038-rank-1.safetensors",
+          "bytes": 1757322128,
+          "trellis_bytes": 1749934080,
+          "sha256": "c73e78ce86c91ad7a9ef44549393e30ef87df20700881c65d54f83cbc905e633",
+          "content_sha256": "cfe646a72cbfdc00a9180883f596a07d105adb056c09f8f5ba5238168d3ae8c8"
+        }
+      ]
+    },
+    {
+      "layer": 39,
+      "payload_bpw": 2.061198,
+      "s0_overhead_bpw": 0.006713,
+      "achieved_bpw": 2.067911,
+      "mean_sqnr_gate_db": 11.054,
+      "mean_sqnr_up_db": 11.122,
+      "mean_sqnr_down_db": 10.893,
+      "mean_h_sqnr_gate_db": 17.954,
+      "mean_h_sqnr_up_db": 18.463,
+      "mean_h_sqnr_down_db": 19.068,
+      "coupled_w2_accepted_frac": 0.3008,
+      "elapsed_s": 200.83,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-039-rank-0.safetensors",
+          "bytes": 1758059920,
+          "trellis_bytes": 1750671360,
+          "sha256": "ab68bf6eb0850af82a140d185aa43c6bd2106654ecabba93bdcdcd9c121f3bdd",
+          "content_sha256": "a32ad9d2f40f7c751b9778e674ea6086952e6c178090f51d2d27b97071240ec4"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-039-rank-1.safetensors",
+          "bytes": 1758059920,
+          "trellis_bytes": 1750671360,
+          "sha256": "324c3864df61df327517c0a762d595e8ef3bad6595995a00d8ba0c58d9092527",
+          "content_sha256": "25da91d0aa5feefda1b865a5d3c94779df9f292a129834892fb1e922dbd918ba"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "120b3542e192795d8d128866d9d71655f99e7ab992b31e01508866c7e032a5ed"
+}

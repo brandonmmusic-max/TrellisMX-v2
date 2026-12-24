@@ -1,0 +1,17 @@
+TrellisMX v2 (procedural NPK 2.0)
+Copyright 2026 Brandon M. Music / Local Inference Lab
+
+This repository contains the procedural NPK 2.0 (utcvq2-direct-u4096 / trle-v1)
+codec specification, CUDA/C++ half2 CurveTQ Viterbi encoder, 46,080-matrix
+cross-layer MCKP allocator, 8x H100 EP=8 QAD/OPD trainer, zero-leakage dataset
+builders, SM120 Blackwell PTX/CuTe-DSL kernels, and Hyperflare v3 integration
+modules developed for DeepSeek-V4.1-Flash-1214.
+
+Third-party attributions:
+1. Lambda Inc. (lambda.ai) — 8x NVIDIA H100 80GB SXM5 compute donation
+2. DeepSeek-V4.1-Flash-1214 (DeepSeek AI, MIT License)
+3. Local Inference Lab & Luke Alonso (lukealonso) — hyperflare-recipes, flashinfer/b12x, llm-inference-bench, LIL evaluation packs (Apache-2.0)
+4. NVIDIA Hyperflare (NVIDIA/hyperflare-inference, Apache-2.0) & Martin Vit (voipmonitor)
+5. Derek / D-Rock (eidonix-ai/bvt, Apache-2.0) — circular Viterbi quantization inspiration and public Step-0 PTQ reference baselines
+6. QTIP (Tseng et al., NeurIPS 2024), ExLlamaV3 / EXL3 (turboderp, MIT), GPTQ, QuIP / QuIP#, QuaRot / SpinQuant, OCP Microscaling (MX)
+7. NVIDIA Nemotron open post-training prompt datasets (Nemotron-Post-Training-Dataset-v2, Nemotron-Cascade-2-SFT-Data, Nemotron-Cascade-2-RL-data; 0 ShareAlike rows retained)

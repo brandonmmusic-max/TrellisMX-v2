@@ -1,0 +1,35 @@
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.o
+*.cubin
+*.ptx
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime worktrees, checkpoints, caches, and logs
+work/
+checkpoints/
+datasets/
+models/
+evals/
+logs/
+audits/
+cache/
+*.safetensors
+*.pt
+*.bin
+*.parquet
+*.npy
+*.npz
+*.log
+*.tmp
+.DS_Store
+*.swp
+*.swo

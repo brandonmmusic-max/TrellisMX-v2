@@ -1,0 +1,19 @@
+TrellisMX v2 OPD & QAD Disjoint Splits and Sealed Evaluation Dataset
+Copyright 2026 Brandon M. Music / Local Inference Lab
+
+This dataset repository distributes tokenized `int32` safetensors packs
+(`disjoint_splits_v2/packs/` and `sealed_eval_v2/`), 13-gram decontamination
+indices, and sanitized split/seal manifests tokenized with the exact
+DeepSeek-V4.1-Flash-1214 tokenizer (`vocab_size = 129280`).
+
+Zero-ShareAlike audit:
+- ShareAlike rows present in source rollout corpus: 2,338 (10,703,429 tokens)
+- ShareAlike rows excluded during dataset construction: 2,338 (10,703,429 tokens)
+- ShareAlike rows retained in published splits: 0 (0 tokens)
+
+Third-party attributions:
+1. DeepSeek-V4.1-Flash-1214 tokenizer and on-policy completions (DeepSeek AI, MIT License)
+2. NVIDIA Nemotron open post-training, cascade, safety, and SWE datasets (NVIDIA Open Data / CC-BY)
+3. Public open-data Parquet corpora (HuggingFaceFW, Common Pile, Wikimedia, CodeParrot, FiscalNote, LexGLUE, PKU-SafeRLHF, CCDV, HuggingFaceTB, HuggingFaceH4, EleutherAI, Princeton SWE-bench, AllenAI)
+4. Hyperflare / Flare (NVIDIA/hyperflare-inference), hyperflare-recipes, and FlashInfer / b12x (Apache-2.0)
+5. 8x NVIDIA H100 80GB SXM5 compute donated by Lambda Inc. (https://lambda.ai)
