@@ -589,14 +589,16 @@ def allocate_numa_pinned_tensor(
     *,
     numa_node: int = 0,
     fill_value: Optional[Union[int, float]] = None,
+    pin_memory: Optional[bool] = None,
 ) -> torch.Tensor:
-    """Allocate page-locked CPU tensor preferring the specified local NUMA node."""
+    """Allocate a NUMA-local CPU tensor (optionally page-locked via `pin_memory`)."""
+    use_pin = torch.cuda.is_available() if pin_memory is None else (bool(pin_memory) and torch.cuda.is_available())
     with _NumaPreferredContext(numa_node):
         if fill_value is None:
-            t = torch.empty(tuple(shape), dtype=dtype, pin_memory=torch.cuda.is_available())
+            t = torch.empty(tuple(shape), dtype=dtype, pin_memory=use_pin)
         else:
             t = torch.full(
-                tuple(shape), fill_value, dtype=dtype, pin_memory=torch.cuda.is_available()
+                tuple(shape), fill_value, dtype=dtype, pin_memory=use_pin
             )
     return t
 
@@ -748,11 +750,13 @@ class PinnedInt8MasterStore:
         ep_world_size: int = 1,
         local_rank: Optional[int] = None,
         gpus_per_numa: int = 4,
+        pin_backing_store: bool = True,
     ):
         self.ep_rank = int(ep_rank)
         self.ep_world_size = int(ep_world_size)
         self.local_rank = self.ep_rank if local_rank is None else int(local_rank)
         self.numa_node = target_numa_node_for_rank(self.local_rank, gpus_per_numa=gpus_per_numa)
+        self.pin_backing_store = bool(pin_backing_store)
         self.shards: Dict[Tuple[int, str], LayerDiscreteShard] = {}
 
     def register_shard(
@@ -805,49 +809,49 @@ class PinnedInt8MasterStore:
             )
 
         dw_cpu = allocate_numa_pinned_tensor(
-            (n_tiles, TILE_WEIGHTS), torch.int8, numa_node=self.numa_node, fill_value=0
+            (n_tiles, TILE_WEIGHTS), torch.int8, numa_node=self.numa_node, fill_value=0, pin_memory=self.pin_backing_store
         )
         if dw_i8_init is not None:
             dw_cpu.copy_(dw_i8_init.detach().to(device="cpu", dtype=torch.int8).view(n_tiles, TILE_WEIGHTS))
 
         base_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.float16, numa_node=self.numa_node, fill_value=0.0
+            (n_tiles,), torch.float16, numa_node=self.numa_node, fill_value=0.0, pin_memory=self.pin_backing_store
         )
         if base_cost_init is not None:
             base_cpu.copy_(base_cost_init.detach().to(device="cpu", dtype=torch.float16).view(n_tiles))
 
         gap_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.float16, numa_node=self.numa_node, fill_value=0.0
+            (n_tiles,), torch.float16, numa_node=self.numa_node, fill_value=0.0, pin_memory=self.pin_backing_store
         )
         if gap_delta_init is not None:
             gap_cpu.copy_(gap_delta_init.detach().to(device="cpu", dtype=torch.float16).view(n_tiles))
 
         drift_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0
+            (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0, pin_memory=self.pin_backing_store
         )
         wmask_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.int32, numa_node=self.numa_node, fill_value=0
+            (n_tiles,), torch.int32, numa_node=self.numa_node, fill_value=0, pin_memory=self.pin_backing_store
         )
         dflag_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.uint8, numa_node=self.numa_node, fill_value=0
+            (n_tiles,), torch.uint8, numa_node=self.numa_node, fill_value=0, pin_memory=self.pin_backing_store
         )
         dexcess_cpu = allocate_numa_pinned_tensor(
-            (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0
+            (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0, pin_memory=self.pin_backing_store
         )
         packed_cpu = allocate_numa_pinned_tensor(
-            (n_tiles, prof.tile_bytes), torch.uint8, numa_node=self.numa_node
+            (n_tiles, prof.tile_bytes), torch.uint8, numa_node=self.numa_node, pin_memory=self.pin_backing_store
         )
         packed_cpu.copy_(packed_codes.detach().to(device="cpu", dtype=torch.uint8))
 
         s0_cpu = allocate_numa_pinned_tensor(
-            (num_local_experts, rows_per_expert), torch.float32, numa_node=self.numa_node
+            (num_local_experts, rows_per_expert), torch.float32, numa_node=self.numa_node, pin_memory=self.pin_backing_store
         )
         s0_cpu.copy_(s0.detach().to(device="cpu", dtype=torch.float32).view(num_local_experts, rows_per_expert))
 
         dw_scale_rows_cpu = None
         if dw_scale_rows is not None:
             dw_scale_rows_cpu = allocate_numa_pinned_tensor(
-                (num_local_experts * rows_per_expert,), torch.float32, numa_node=self.numa_node
+                (num_local_experts * rows_per_expert,), torch.float32, numa_node=self.numa_node, pin_memory=self.pin_backing_store
             )
             dw_scale_rows_cpu.copy_(
                 dw_scale_rows.detach().to(device="cpu", dtype=torch.float32).view(-1)
@@ -856,7 +860,7 @@ class PinnedInt8MasterStore:
         ec_cpu = None
         if enable_tile_ec_bias:
             ec_cpu = allocate_numa_pinned_tensor(
-                (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0
+                (n_tiles,), torch.float32, numa_node=self.numa_node, fill_value=0.0, pin_memory=self.pin_backing_store
             )
 
         shard = LayerDiscreteShard(

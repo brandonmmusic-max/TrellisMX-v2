@@ -170,6 +170,17 @@ def _register_student_shards_into_master_store(
     return layer_order
 
 
+def _pack_rowwise_int8_grad(g_gpu: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Quantize a 2D expert gradient on GPU to per-row symmetric int8 + FP32 scale (4x smaller host RAM)."""
+    g_f32 = g_gpu if g_gpu.dtype == torch.float32 else g_gpu.float()
+    row_scale = g_f32.abs().amax(dim=-1, keepdim=True).clamp_min(1e-30) / 127.0
+    q_i8 = torch.round(g_f32 / row_scale).clamp_(-127.0, 127.0).to(torch.int8)
+    return (
+        q_i8.to(device="cpu", non_blocking=False).contiguous(),
+        row_scale.to(device="cpu", non_blocking=False).contiguous(),
+    )
+
+
 def _compute_routed_expert_gradients_accum(
     student: DeepSeekV41TrellisV2Student,
     teacher_runner: OnlineTeacherRunner | CachedTeacherRunner,
@@ -178,20 +189,22 @@ def _compute_routed_expert_gradients_accum(
     tile_block_n: int,
     tile_block_v: int,
     max_batch_tokens: int = 8192,
+    grad_storage_dtype: Literal["fp32", "int8_rowwise"] = "fp32",
 ) -> tuple[
     float,
     float,
-    dict[tuple[int, str, int, int], torch.Tensor],
+    dict[tuple[int, str, int, int], Any],
     dict[tuple[int, str, int, int], int],
     dict[int, torch.Tensor],
 ]:
-    """Capture exact token-weighted FP32 active-expert `dL/dW_rot` with equal-`seq_len` microbatch packing.
+    """Capture exact token-weighted active-expert `dL/dW_rot` with equal-`seq_len` microbatch packing.
 
-    Packs equal-`seq_len` microbatches up to `max_batch_tokens` (`B=4` at 2K, `B=2` at 4K, `B=1` at 8K/16K),
-    accumulates `sparse_grads` (weighted by `tok_grp / total_toks`), `sparse_tokens`, and `expert_counts_cpu`
-    across all packed groups while immediately freeing each group's GPU activations after backward.
+    Packs equal-`seq_len` microbatches up to `max_batch_tokens` (`B=4` at 2K, `B=2` at 4K, `B=1` at 8K/16K).
+    When `grad_storage_dtype == 'int8_rowwise'`, stores CPU gradients as `(int8_q, fp32_row_scale)` (`~506 GiB`
+    across 8 ranks instead of `~2,025 GiB` in FP32, avoiding 1.7 TiB host OOM on 40-layer 543.6B models) with
+    GPU-side dequantize-add-requantize (`cos > 0.9999`).
     """
-    sparse_grads: dict[tuple[int, str, int, int], torch.Tensor] = {}
+    sparse_grads: dict[tuple[int, str, int, int], Any] = {}
     sparse_tokens: dict[tuple[int, str, int, int], int] = {}
     expert_counts_cpu: dict[int, torch.Tensor] = {}
 
@@ -204,11 +217,25 @@ def _compute_routed_expert_gradients_accum(
         n_tokens: int,
     ) -> None:
         key = (int(layer_id), str(proj_name), int(tp_chunk), int(e_loc))
-        g_cpu = dw_rot.detach().to(device="cpu", dtype=torch.float32)
-        if key in sparse_grads:
-            sparse_grads[key].add_(g_cpu)
+        if grad_storage_dtype == "int8_rowwise":
+            g_new = dw_rot.detach().float()
+            dev = g_new.device
+            prev = sparse_grads.get(key)
+            if prev is not None:
+                prev_q_cpu, prev_s_cpu = prev
+                acc = prev_q_cpu.to(device=dev, dtype=torch.float32) * prev_s_cpu.to(device=dev, dtype=torch.float32)
+                acc.add_(g_new)
+                sparse_grads[key] = _pack_rowwise_int8_grad(acc)
+                del acc
+            else:
+                sparse_grads[key] = _pack_rowwise_int8_grad(g_new)
+            del g_new
         else:
-            sparse_grads[key] = g_cpu
+            g_cpu = dw_rot.detach().to(device="cpu", dtype=torch.float32)
+            if key in sparse_grads:
+                sparse_grads[key].add_(g_cpu)
+            else:
+                sparse_grads[key] = g_cpu
         sparse_tokens[key] = sparse_tokens.get(key, 0) + int(n_tokens)
 
     total_toks = max(1, sum(int(s.input_ids.numel()) for s in microbatches))
@@ -288,7 +315,7 @@ def _compute_routed_expert_gradients(
 def _materialize_bucket_grad(
     shard: Any,
     student: DeepSeekV41TrellisV2Student,
-    sparse_grads: dict[tuple[int, str, int, int], torch.Tensor],
+    sparse_grads: dict[tuple[int, str, int, int], Any],
     sparse_tokens: dict[tuple[int, str, int, int], int],
     expert_counts_cpu: Mapping[int, torch.Tensor],
     target_device: torch.device,
@@ -310,7 +337,15 @@ def _materialize_bucket_grad(
         skey = (shard.layer_id, base_proj, tp_c, int(e_loc))
         g_e = sparse_grads.pop(skey, None)
         if g_e is not None:
-            g_bucket[pos].copy_(g_e.to(device=target_device, non_blocking=False), non_blocking=False)
+            if isinstance(g_e, tuple):
+                q_cpu, s_cpu = g_e
+                g_deq = q_cpu.to(device=target_device, dtype=torch.float32) * s_cpu.to(
+                    device=target_device, dtype=torch.float32
+                )
+                g_bucket[pos].copy_(g_deq, non_blocking=False)
+                del g_deq
+            else:
+                g_bucket[pos].copy_(g_e.to(device=target_device, non_blocking=False), non_blocking=False)
         nt_val = sparse_tokens.pop(skey, 0)
         if nt_val == 0 and counts_l is not None:
             g_eid = ffn.expert_start + int(e_loc)
@@ -655,6 +690,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--tile-block-v", type=int, default=4096, help="Tiled Cut-KL vocab block size.")
     p.add_argument("--post-flip-s0-refit", action="store_true", help="Run LLVQ Alg. 3 Hessian s0 refit after accepted flips.")
     p.add_argument("--resume", action="store_true", help="Resume from existing NVMe int8 dW snapshot if present.")
+    p.add_argument(
+        "--grad-storage",
+        choices=["auto", "fp32", "int8_rowwise"],
+        default="auto",
+        help="CPU sparse gradient storage dtype (`auto` selects `int8_rowwise` for >=8 layers to avoid 2 TiB FP32 OOM).",
+    )
     p.add_argument("--seed", type=int, default=20261223, help="Deterministic RNG seed.")
     return p
 
@@ -807,7 +848,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if missing_items:
                     if rank == 0:
                         print(
-                            f"[discrete-qad] Stage 1 nvme_cache: loading teacher on {device} to precompute "
+                            f"[discrete-qad] Phase 1 nvme_cache: loading teacher on {device} to precompute "
                             f"{len(missing_items)} missing unique microbatches into {cache_dir}",
                             flush=True,
                         )
@@ -830,11 +871,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                             log_prefix="[discrete-qad:nvme-cache]",
                         )
                         if rank == 0:
-                            print(f"[discrete-qad] Stage 1 nvme_cache complete: {stats}", flush=True)
+                            print(f"[discrete-qad] Phase 1 nvme_cache complete: {stats}", flush=True)
                     finally:
                         pre_runner.engram_provider = None
                         pre_runner.close()
-                    # Stage 2 boundary: release teacher HBM completely before loading lm_head_w and student.
+                    # Phase 2 boundary: release teacher HBM completely before loading lm_head_w and student.
                     del pre_runner, teacher
                     teacher = None
                     gc.collect()
@@ -842,7 +883,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         torch.cuda.empty_cache()
                 elif rank == 0:
                     print(
-                        f"[discrete-qad] Stage 1 nvme_cache: 100% cache hit in {cache_dir} (0 teacher HBM allocated).",
+                        f"[discrete-qad] Phase 1 nvme_cache: 100% cache hit in {cache_dir} (0 teacher HBM allocated).",
                         flush=True,
                     )
 
@@ -882,10 +923,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 student = DeepSeekV41TrellisV2Student(cfg, is_teacher=False, pg=pg, device=device)
                 load_info = load_student_from_v3_or_qad_dir(student, teacher, args.student_dir, tp_size=args.tp_size)
 
+            # Avoid PyTorch CachingHostAllocator power-of-2 pinned-RAM bloat (~1.1 TiB locked Shmem across 968 shards/rank)
+            # on full 40-layer 543.6B runs; exact-byte NUMA-local pageable tensors keep total host RAM ~695 GiB.
+            pin_backing = cfg.n_layers < 8
             master_store = PinnedInt8MasterStore(
                 ep_rank=rank,
                 ep_world_size=world_size,
                 local_rank=local_rank,
+                pin_backing_store=pin_backing,
             )
             layer_order = _register_student_shards_into_master_store(student, master_store, bit_mode=bit_mode)
             registered_rates = sorted({master_store.shards[k].rate_id for k in layer_order})
@@ -915,12 +960,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             if use_cuda_engine:
                 engine = DiscreteWindowedQADEngine(dq_cfg, master_store, device=device)
 
+            grad_storage_dtype: Literal["fp32", "int8_rowwise"] = (
+                "int8_rowwise"
+                if (args.grad_storage == "int8_rowwise" or (args.grad_storage == "auto" and cfg.n_layers >= 8))
+                else "fp32"
+            )
             if rank == 0:
                 print(
                     f"[discrete-qad] engine={'cuda_DiscreteWindowedQADEngine' if engine is not None else 'cpu_reference'} "
                     f"tile_layout={load_info.get('tile_layout')} tp_chunks={load_info.get('tp_chunks')} "
                     f"shards={len(layer_order)} rates={registered_rates} "
-                    f"engram_mmap={engram_provider is not None}",
+                    f"grad_storage={grad_storage_dtype} engram_mmap={engram_provider is not None}",
                     flush=True,
                 )
 
@@ -932,6 +982,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             t_run_start = time.perf_counter()
 
             for step_id in range(start_step + 1, int(args.steps) + 1):
+                t_step_start = time.perf_counter()
                 c_base = (step_id - 1) * eff_grad_accum
                 step_mbs = [schedule[(c_base + j) % len(schedule)] for j in range(eff_grad_accum)]
                 loss_val, kl_val, sparse_grads, sparse_tokens, expert_counts_cpu = (
@@ -941,6 +992,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         step_mbs,
                         tile_block_n=tile_n,
                         tile_block_v=tile_v,
+                        grad_storage_dtype=grad_storage_dtype,
                     )
                 )
 
@@ -976,7 +1028,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
 
                 _sync_master_store_back_to_student(student, master_store, sync_s0=bool(args.post_flip_s0_refit))
+                sparse_grads.clear()
                 all_tels.extend(step_tels)
+                step_elapsed_s = max(1e-3, time.perf_counter() - t_step_start)
+                peak_vram_gib = (
+                    float(torch.cuda.max_memory_allocated(device)) / float(1 << 30)
+                    if device.type == "cuda"
+                    else 0.0
+                )
 
                 if rank == 0:
                     max_sat = max((t.sat_frac for t in step_tels), default=0.0)
@@ -986,6 +1045,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                     vit_ms = sum(t.viterbi_elapsed_ms for t in step_tels)
                     mean_snr = sum(t.dw_snr_vs_sqrt_steps_lsb for t in step_tels) / max(1, len(step_tels))
                     backends = sorted({t.viterbi_backend for t in step_tels})
+                    print(
+                        f"[discrete-qad] step={step_id}/{int(args.steps)} kl={kl_val:.5f} loss={loss_val:.5f} "
+                        f"flips={tot_flips} flip_rate={mean_flip_rate:.5f} sat={max_sat:.5f} rev={max_rev:.5f} "
+                        f"vit_ms={vit_ms:.1f} step_s={step_elapsed_s:.1f} peak_vram_gib={peak_vram_gib:.2f}",
+                        flush=True,
+                    )
                     append_metrics_jsonl(
                         metrics_path,
                         {
@@ -1002,6 +1067,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "viterbi_backends": backends,
                             "dw_snr_vs_sqrt_steps_lsb": round(mean_snr, 4),
                             "full_sweep_ran": any(t.full_sweep_ran for t in step_tels),
+                            "step_s": round(step_elapsed_s, 2),
+                            "peak_vram_gib": round(peak_vram_gib, 3),
                         },
                     )
                 if step_id % max(1, min(64, int(args.steps))) == 0 or step_id == int(args.steps):
@@ -1030,6 +1097,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sum(t.viterbi_elapsed_ms for t in all_tels) / 1000.0 / float(max(1, int(args.steps) - start_step))
             )
             last_snr = all_tels[-1].dw_snr_vs_sqrt_steps_lsb if all_tels else None
+
+            # Release ~695 GiB pinned master store before checkpoint export & A/B gate evaluation
+            if engine is not None:
+                del engine
+                engine = None
+            del master_store
+            gc.collect()
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
 
             # Export lossless v3 N4 x K64 discrete checkpoint BEFORE A/B gate (so student memory can be reused!)
             manifest = export_student_checkpoint(

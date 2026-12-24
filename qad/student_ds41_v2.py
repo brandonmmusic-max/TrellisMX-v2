@@ -2873,6 +2873,54 @@ ExpertGradCallback = Callable[[int, str, int, int, torch.Tensor, int], None]
 _PROJ_NAMES: tuple[str, str, str] = ("gate_proj", "up_proj", "down_proj")
 
 
+class _DeterministicSlotTokenSumFn(torch.autograd.Function):
+    """Bit-exact deterministic MoE token scatter-add across collision-free Top-k slots (`0..top_k-1`).
+
+    Within a single Top-k routing slot, every token index appears at most once (zero concurrent
+    FP32 `atomicAdd` races), guaranteeing `0.00000e+00` forward repeatability across 40 layers
+    while allocating only ONE `[N, H]` FP32 output tensor and using a single gather in backward.
+    """
+
+    @staticmethod
+    def forward(
+        ctx,
+        y_all: torch.Tensor,
+        sorted_tok: torch.Tensor,
+        sorted_slot: torch.Tensor,
+        n_tokens: int,
+        top_k: int,
+    ) -> torch.Tensor:
+        out = torch.zeros((int(n_tokens), int(y_all.shape[1])), dtype=torch.float32, device=y_all.device)
+        if y_all.shape[0] > 0:
+            slot_counts = torch.bincount(sorted_slot, minlength=int(top_k)).tolist()
+            order = torch.argsort(sorted_slot, stable=True)
+            tok_by_slot = sorted_tok[order]
+            y_f32 = y_all if y_all.dtype == torch.float32 else y_all.float()
+            off = 0
+            for cnt in slot_counts:
+                cnt_i = int(cnt)
+                if cnt_i == 0:
+                    continue
+                idx_slice = order[off : off + cnt_i]
+                tok_slice = tok_by_slot[off : off + cnt_i]
+                # Every token appears at most once in a given Top-k slot -> zero atomic collisions
+                out.index_add_(0, tok_slice, y_f32.index_select(0, idx_slice))
+                off += cnt_i
+        ctx.save_for_backward(sorted_tok)
+        ctx.y_dtype = y_all.dtype
+        return out
+
+    @staticmethod
+    def backward(ctx, grad_out: torch.Tensor):
+        (sorted_tok,) = ctx.saved_tensors
+        if not ctx.needs_input_grad[0]:
+            return None, None, None, None, None
+        grad_y_all = grad_out.index_select(0, sorted_tok)
+        if grad_y_all.dtype != ctx.y_dtype:
+            grad_y_all = grad_y_all.to(ctx.y_dtype)
+        return grad_y_all, None, None, None, None
+
+
 class _NPK2ExpertLinearGradHookFn(torch.autograd.Function):
     """On-the-fly active-expert linear that avoids saving decoded weights and streams `dL/dW_rot`."""
 
@@ -3820,7 +3868,9 @@ class ProceduralNPK2MoELayer(nn.Module):
                     del w_d
                 y_parts.append(y_e)
             if y_parts:
-                y_sum = y_sum.index_add(0, sorted_tok, torch.cat(y_parts, dim=0))
+                y_sum = _DeterministicSlotTokenSumFn.apply(
+                    torch.cat(y_parts, dim=0), sorted_tok, sorted_slot, x_flat.shape[0], self.top_k
+                )
 
         if self.pg is not None and dist.is_initialized() and self.world_size > 1:
             import torch.distributed.nn.functional as dist_fn
@@ -3852,7 +3902,7 @@ class ProceduralNPK2MoELayer(nn.Module):
         else:
             x_rot = block_hadamard_exact(x_flat.float() * self.gate_up_suh, self.h_hidden_block).float()
         x_q = quantize_act_mxfp8_1x32_ste(x_rot) if self.cfg.emulate_sm120_mxfp8_act else x_rot
-        y_rot_sum = torch.zeros_like(x_flat, dtype=torch.float32)
+        y_rot_sum: torch.Tensor | None = None
 
         has_custom_decode = (
             type(self)._decode_single_expert_matrix is not ProceduralNPK2MoELayer._decode_single_expert_matrix
@@ -3860,7 +3910,7 @@ class ProceduralNPK2MoELayer(nn.Module):
         )
         h_inter = _select_inter_hadamard_block(self.chunk_inter, self.h_inter_block)
 
-        # Vectorized single-sort dispatch + single scatter-add across all active local experts
+        # Vectorized single-sort dispatch + bit-exact slot-partitioned scatter-add across active local experts
         sorted_tok, sorted_slot = self._build_local_dispatch(indices, local_counts_list)
         if sorted_tok.numel() > 0:
             x_sorted = x_q[sorted_tok]
@@ -3906,7 +3956,11 @@ class ProceduralNPK2MoELayer(nn.Module):
                 assert y_e_acc is not None
                 y_parts.append(y_e_acc)
             if y_parts:
-                y_rot_sum = y_rot_sum.index_add(0, sorted_tok, torch.cat(y_parts, dim=0))
+                y_rot_sum = _DeterministicSlotTokenSumFn.apply(
+                    torch.cat(y_parts, dim=0), sorted_tok, sorted_slot, x_flat.shape[0], self.top_k
+                )
+        if y_rot_sum is None:
+            y_rot_sum = torch.zeros_like(x_flat, dtype=torch.float32)
 
         if self.pg is not None and dist.is_initialized() and self.world_size > 1:
             import torch.distributed.nn.functional as dist_fn
@@ -5100,6 +5154,10 @@ class DeepSeekV41TrellisV2Student(nn.Module):
         """Save all trainable parameters, aux-loss-free router biases, and optional optimizer/step state."""
         ckpt_path = Path(path)
         ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+        mxfp8_prev_exp: dict[str, torch.Tensor] = {}
+        for mod_name, mod in self.named_modules():
+            if isinstance(mod, (FullRankMXFP8Linear, FullRankMXFP8GroupedWoA)) and mod._prev_exp is not None:
+                mxfp8_prev_exp[mod_name] = mod._prev_exp.detach().cpu().clone()
         payload: dict[str, Any] = {
             "codec_metadata": checkpoint_codec_metadata(),
             "schema_version": SCHEMA_VERSION,
@@ -5107,6 +5165,8 @@ class DeepSeekV41TrellisV2Student(nn.Module):
             "trainable_params": {k: v.detach().cpu().clone() for k, v in self.named_parameters() if v.requires_grad},
             "router_biases": {lid: blk.ffn.gate.bias.detach().cpu().clone() for lid, blk in enumerate(self.layers)},
         }
+        if mxfp8_prev_exp:
+            payload["mxfp8_prev_exp"] = mxfp8_prev_exp
         if optimizer is not None:
             payload["optimizer_state"] = optimizer.state_dict()
         if extra is not None:
@@ -5137,6 +5197,13 @@ class DeepSeekV41TrellisV2Student(nn.Module):
             blk.ffn.gate.bias.copy_(bias_t.to(device=blk.ffn.gate.bias.device, dtype=blk.ffn.gate.bias.dtype))
         if optimizer is not None and "optimizer_state" in payload:
             optimizer.load_state_dict(payload["optimizer_state"])
+        saved_prev_exp = payload.get("mxfp8_prev_exp")
+        if isinstance(saved_prev_exp, dict):
+            mod_map = dict(self.named_modules())
+            for mod_name, exp_t in saved_prev_exp.items():
+                mod = mod_map.get(mod_name)
+                if isinstance(mod, (FullRankMXFP8Linear, FullRankMXFP8GroupedWoA)):
+                    mod._prev_exp = exp_t.to(device=mod.weight_master.device, dtype=torch.int8).contiguous()
         self.invalidate_weight_caches()
         return payload.get("extra", {})
 
@@ -5518,8 +5585,8 @@ def compute_teacher_cache_key(
 class CachedTeacherRunner:
     """Zero-teacher-HBM NVMe target cache runner holding only `lm_head_weight` (`~1.3 GiB`) on GPU.
 
-    Stage 1 precomputes missing samples using a temporary `OnlineTeacherRunner`, writing atomic
-    `<cache_dir>/<sha256[:2]>/<sha256>.pt` files from rank 0 only. Stage 2 frees the full teacher
+    Phase 1 precomputes missing samples using a temporary `OnlineTeacherRunner`, writing atomic
+    `<cache_dir>/<sha256[:2]>/<sha256>.pt` files from rank 0 only. Phase 2 frees the full teacher
     completely and serves verified BF16/uint16 targets directly from NVMe while resolving Engram
     embeddings on the fly from `CPUMmapEngramProvider`.
     """
@@ -5566,7 +5633,7 @@ class CachedTeacherRunner:
     @property
     def lm_head_weight(self) -> torch.Tensor:
         if self._lm_head_weight is None:
-            raise RuntimeError("CachedTeacherRunner.lm_head_weight is not set; call set_lm_head_weight(...) before Stage 2")
+            raise RuntimeError("CachedTeacherRunner.lm_head_weight is not set; call set_lm_head_weight(...) before Phase 2")
         return self._lm_head_weight
 
     def cache_key_for(

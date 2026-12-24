@@ -1,0 +1,19 @@
+{
+  "schema_version": "trellismx.v2.wave1_canary.v1",
+  "canary_step": 20,
+  "num_pval_windows": 64,
+  "pval_base_mean": 0.065062,
+  "pval_canary_mean": 0.060089,
+  "pval_drop": 0.004973,
+  "pval_se": 0.000931,
+  "pval_z_score": 5.339,
+  "pval_rel_drop": 0.076427,
+  "pval_rel_drop_ci95": [
+    0.049066,
+    0.105125
+  ],
+  "onpolicy_raw_divergence": 0.0006,
+  "hmse_grad_share": 0.011151,
+  "checkpoint_reload_max_diff": 0.0,
+  "all_passed": true
+}

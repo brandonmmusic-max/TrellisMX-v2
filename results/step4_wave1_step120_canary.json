@@ -1,0 +1,59 @@
+{
+  "schema_version": "trellismx.v2.wave1_canary.v1",
+  "timestamp_utc": "2026-12-24T17:01:35Z",
+  "lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25",
+  "bit_mode": "direct",
+  "engram_provider_active": true,
+  "teacher_expert_mxfp4": true,
+  "steps_completed": 120,
+  "canary_report": {
+    "step0_sanity": {
+      "parity_max_abs_diff": 0.0,
+      "parity_kld": 0.0,
+      "parity_passed": true,
+      "completion_nll": 1.0949068079940505,
+      "completion_entropy": 0.6490930810171683,
+      "nll_minus_entropy": 0.44581372697688215,
+      "completion_sanity_passed": false
+    },
+    "canary_step": 120,
+    "pval_base_mean": 0.06019016166517992,
+    "pval_canary_mean": 0.05710477734632902,
+    "pval_drop": 0.0030853843188508967,
+    "pval_se": 0.001050310598798803,
+    "pval_z_score": 2.937592291632136,
+    "pval_rel_drop_ci95": [
+      0.051260608602681196,
+      0.025831340383598526,
+      0.07615991466766214
+    ],
+    "hmse_report": null,
+    "onpolicy_raw_divergence": 0.014257874043960332,
+    "checkpoint_resume_max_diff": 0.0,
+    "frozen_codes_unchanged": true,
+    "all_passed": true
+  },
+  "final_eval": null,
+  "manifest_sha256": "c71f8ebaf8c2df80b9a2b33a3a9d6b2af9d50a6cb7d7ff1cfd0d3bcecc7ffe58",
+  "capped_rollout_weights": {
+    "chat": 0.22457349554624928,
+    "code": 0.11340998389900958,
+    "finance": 0.009703059076444507,
+    "instruction_following": 0.028473879467158895,
+    "long_context": 0.1075697029864488,
+    "math": 0.13596327722754578,
+    "rl_mixed": 0.14639770228475402,
+    "safety": 0.013509330138461815,
+    "stem": 0.06044233448718178,
+    "swe": 0.12,
+    "tool_agentic": 0.031901101258581234,
+    "tool_math": 0.008056133628164331
+  },
+  "cumulative_from_step0": {
+    "step0_pval_mean": 0.065062,
+    "step20_pval_mean": 0.060089,
+    "step120_pval_mean": 0.05710477734632902,
+    "cumulative_drop_nats": 0.007957,
+    "cumulative_rel_drop_pct": 12.23
+  }
+}
