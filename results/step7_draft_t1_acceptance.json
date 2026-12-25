@@ -1,0 +1,168 @@
+{
+  "schema_version": "trellismx.v2.draft_acceptance_eval.v1",
+  "timestamp_utc": "2026-12-25T00:50:53Z",
+  "student_artifact_sha256": "c16d6220a1a8224b5154b584d7b2feec5dc32541365da18684e6f22a3ae97480",
+  "codec_lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25",
+  "split": "P_DRAFT",
+  "steps_completed": 500,
+  "adapter_vram_mib": 6.69921875,
+  "engram_provider_active": true,
+  "acceptance": {
+    "temperature": 1.0,
+    "num_steps": 7,
+    "per_position_alpha": {
+      "alpha_1": 0.31824392080307007,
+      "alpha_2": 0.08350373059511185,
+      "alpha_3": 0.02382347173988819,
+      "alpha_4": 0.026091471314430237,
+      "alpha_5": 0.014421268366277218,
+      "alpha_6": 0.01641816645860672,
+      "alpha_7": 0.012249574065208435
+    },
+    "per_position_exact_tv": {
+      "tv_1": 0.6817561388015747,
+      "tv_2": 0.9164963364601135,
+      "tv_3": 0.9761766195297241,
+      "tv_4": 0.973908543586731,
+      "tv_5": 0.9855787754058838,
+      "tv_6": 0.9835819602012634,
+      "tv_7": 0.9877505302429199
+    },
+    "per_position_target_mass_on_draft_tail": {
+      "tail_mass_1": 0.08995234966278076,
+      "tail_mass_2": 0.343023419380188,
+      "tail_mass_3": 0.5095514059066772,
+      "tail_mass_4": 0.6812816262245178,
+      "tail_mass_5": 0.8160777688026428,
+      "tail_mass_6": 0.8277868032455444,
+      "tail_mass_7": 0.879865825176239
+    },
+    "mean_target_mass_on_draft_tail": 0.5925055997712272,
+    "survival_probs": [
+      0.31824392080307007,
+      0.026574554626271674,
+      0.0006330981511390982,
+      1.6518462249664598e-05,
+      2.3821717710063247e-07,
+      3.911089266937581e-09,
+      4.790917765099366e-11
+    ],
+    "mean_accepted_draft_tokens": 0.34546833421890605,
+    "mean_tokens_per_step": 1.345468334218906,
+    "mc_mean_tokens_per_step": 1.338118851184845,
+    "target_tau_range": [
+      3.45,
+      3.8
+    ],
+    "meets_target_floor": false
+  },
+  "manifest": {
+    "schema_version": "trellismx.v2.procedural-npk2.v3",
+    "codec": "procedural-npk2",
+    "student_artifact_sha256": "c16d6220a1a8224b5154b584d7b2feec5dc32541365da18684e6f22a3ae97480",
+    "codec_lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25",
+    "config": {
+      "hidden_size": 5120,
+      "num_steps": 7,
+      "hidden_lora_rank": 32,
+      "hidden_lora_alpha": 64.0,
+      "tap_lora_rank": 16,
+      "tap_lora_alpha": 32.0,
+      "enable_pre_mtp0_tap_adapter": true,
+      "tap_placement": "pre_mtp0",
+      "tap_stage_idx": 0,
+      "norm_eps": 1e-20,
+      "dtype": "bfloat16",
+      "max_vram_mib": 15.0,
+      "base_model_name": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    "summary": {
+      "schema_version": "trellismx.v2.procedural-npk2.v3",
+      "codec": "procedural-npk2",
+      "hidden_size": 5120,
+      "num_steps": 7,
+      "tap_placement": "pre_mtp0",
+      "total_parameters": 3512320,
+      "vram_bytes": 7024640,
+      "vram_mib": 6.69921875,
+      "vram_mib_bf16": 6.69921875,
+      "vram_mib_fp32": 13.3984375,
+      "budget_mib": 15.0,
+      "within_budget": true,
+      "tensors": {
+        "pre_mtp0_tap.norm.delta_weight": {
+          "shape": [
+            7,
+            5120
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 35840,
+          "bytes": 71680
+        },
+        "pre_mtp0_tap.lora.lora_A": {
+          "shape": [
+            7,
+            16,
+            5120
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 573440,
+          "bytes": 1146880
+        },
+        "pre_mtp0_tap.lora.lora_B": {
+          "shape": [
+            7,
+            5120,
+            16
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 573440,
+          "bytes": 1146880
+        },
+        "mtp_hidden_norm.delta_weight": {
+          "shape": [
+            7,
+            5120
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 35840,
+          "bytes": 71680
+        },
+        "mtp_hidden_lora.lora_A": {
+          "shape": [
+            7,
+            32,
+            5120
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 1146880,
+          "bytes": 2293760
+        },
+        "mtp_hidden_lora.lora_B": {
+          "shape": [
+            7,
+            5120,
+            32
+          ],
+          "dtype": "torch.bfloat16",
+          "numel": 1146880,
+          "bytes": 2293760
+        }
+      }
+    },
+    "files": {
+      "mtp_d_adapters.safetensors": {
+        "sha256": "dca1459cbd23fdc11ddac9bd34ece54b24888bc632a5ea406a6a65eee43fd9d9",
+        "bytes": 7025744
+      },
+      "adapter_model.safetensors": {
+        "sha256": "f98e025f63f996870fdd601e5494ac700245d5d9e44f0f0beb5e21a981af0252",
+        "bytes": 7686128
+      },
+      "adapter_config.json": {
+        "sha256": "c32f1c097cb51517063d8a48a9842907dcd66fab79161d87af07b66f3b65dea7",
+        "bytes": 969
+      }
+    }
+  }
+}

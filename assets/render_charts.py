@@ -529,15 +529,20 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
     ]
     total_pos = sum(suites[k]["total_pos"] for k, _, _ in suite_meta)
 
-    # Compute exact relative deltas vs published baselines
+    # Compute exact relative deltas vs published baselines (use Post-QAD when available)
+    post_suites = post_ly.get("suites", {}) if has_post else {}
     deltas_bvt3 = {}
     deltas_bvt32 = {}
+    deltas_s0 = {}
     for sk, _, _ in suite_meta:
-        k_val = suites[sk]["same_engine_top128_lumped"]["kl_lumped"]
+        s0_val = suites[sk]["same_engine_top128_lumped"]["kl_lumped"]
+        pk_val, _, _ = _extract_post_qad_yardstick_kl(post_ly, sk) if has_post else (None, None, None)
+        k_val = pk_val if pk_val is not None else s0_val
         r1 = bvt3[f"{sk}_top128_kl"]
         r2 = bvt32[f"{sk}_top128_kl"]
         deltas_bvt3[sk] = (k_val - r1) / r1 * 100.0
         deltas_bvt32[sk] = (k_val - r2) / r2 * 100.0
+        deltas_s0[sk] = (k_val - s0_val) / s0_val * 100.0
 
     # Determine x-axis max cleanly from all plotted values and CI upper bounds
     max_x_val = 0.21
@@ -666,9 +671,14 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
     s2k = suites["2k_prefill_s16"]
     s8k = suites["8k_prefill_s64"]
     sood = suites["ood_raw_text"]
+    h2k = post_suites["2k_prefill_s16"] if (has_post and "2k_prefill_s16" in post_suites) else s2k
+    h8k = post_suites["8k_prefill_s64"] if (has_post and "8k_prefill_s64" in post_suites) else s8k
+    hood = post_suites["ood_raw_text"] if (has_post and "ood_raw_text" in post_suites) else sood
+    stage_lbl = "Post-QAD" if has_post else "Step-0 PTQ"
+    eval_elapsed = post_ly.get("elapsed_total_s", ly["elapsed_total_s"]) if has_post else ly["elapsed_total_s"]
 
     badge_text = (
-        f"Step-0 PTQ + Post-QAD · {ly['n_unique_docs']} Docs · {total_pos:,} Pos"
+        f"Post-QAD + Step-0 · {ly['n_unique_docs']} Docs · {total_pos:,} Pos"
         if has_post
         else f"Step-0 PTQ (Pre-QAD) · {ly['n_unique_docs']} Docs · {total_pos:,} Pos"
     )
@@ -692,7 +702,7 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
     </style></head><body><div class="canvas">
       <div class="header">
         <div class="title-block">
-          <h1>LIL Yardstick Evaluation: TrellisMX v2 Step-0 PTQ ({m['target_bpw']:.3f} bpw) vs Published Baselines</h1>
+          <h1>LIL Yardstick Evaluation: TrellisMX v2 {stage_lbl} ({m['target_bpw']:.3f} bpw) vs Published Baselines</h1>
           <div class="sub">Identical ref_1214_eval_pack.pt &amp; ood_raw_text_15doc_pack.pt packs · Lower Top-128 Lumped KLD is better · Error bars show 95% bootstrap CI</div>
         </div>
         <div class="{badge_cls}">{esc(badge_text)}</div>
@@ -700,24 +710,24 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
 
       <div class="kpi-strip">
         <div class="kpi">
-          <div class="k-lbl">2K Prefill (s16) Same-Eng.</div>
-          <div class="k-val">{s2k['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
-          <div class="k-sub">Top-1 {s2k['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt3['2k_prefill_s16']:+.1f}% vs BVT3 · {deltas_bvt32['2k_prefill_s16']:+.1f}% vs v3.2</div>
+          <div class="k-lbl">2K Prefill (s16) · {stage_lbl}</div>
+          <div class="k-val">{h2k['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
+          <div class="k-sub">{(f"{deltas_s0['2k_prefill_s16']:+.1f}% vs S0 · " if has_post else "")}Top-1 {h2k['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt32['2k_prefill_s16']:+.1f}% vs v3.2 S0</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">8K Prefill (s64) Same-Eng.</div>
-          <div class="k-val">{s8k['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
-          <div class="k-sub">Top-1 {s8k['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt3['8k_prefill_s64']:+.1f}% vs BVT3 · {deltas_bvt32['8k_prefill_s64']:+.1f}% vs v3.2</div>
+          <div class="k-lbl">8K Prefill (s64) · {stage_lbl}</div>
+          <div class="k-val">{h8k['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
+          <div class="k-sub">{(f"{deltas_s0['8k_prefill_s64']:+.1f}% vs S0 · " if has_post else "")}Top-1 {h8k['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt32['8k_prefill_s64']:+.1f}% vs v3.2 S0</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">OOD Raw Text (15-Doc)</div>
-          <div class="k-val c">{sood['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
-          <div class="k-sub">Top-1 {sood['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt3['ood_raw_text']:+.1f}% vs BVT3 ({bvt3['ood_raw_text_top1_pct']:.1f}% Top-1)</div>
+          <div class="k-lbl">OOD Raw Text (15-Doc) · {stage_lbl}</div>
+          <div class="k-val c">{hood['same_engine_top128_lumped']['kl_lumped']:.5f}</div>
+          <div class="k-sub">{(f"{deltas_s0['ood_raw_text']:+.1f}% vs S0 · " if has_post else "")}Top-1 {hood['same_engine_top128_lumped']['top1_pct']:.2f}% · {deltas_bvt32['ood_raw_text']:+.1f}% vs v3.2 S0</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">vs Native FLARE TP4</div>
-          <div class="k-val p">{s2k['vs_native_flare_tp4']['kl_lumped']:.5f} / {s8k['vs_native_flare_tp4']['kl_lumped']:.5f}</div>
-          <div class="k-sub">2K / 8K KLD · vs B200: {s2k['vs_packed_b200_teacher']['kl_lumped']:.5f} / {s8k['vs_packed_b200_teacher']['kl_lumped']:.5f}</div>
+          <div class="k-lbl">vs Native FLARE TP4 · {stage_lbl}</div>
+          <div class="k-val p">{h2k['vs_native_flare_tp4']['kl_lumped']:.5f} / {h8k['vs_native_flare_tp4']['kl_lumped']:.5f}</div>
+          <div class="k-sub">2K / 8K KLD · vs B200: {h2k['vs_packed_b200_teacher']['kl_lumped']:.5f} / {h8k['vs_packed_b200_teacher']['kl_lumped']:.5f}</div>
         </div>
       </div>
 
@@ -725,7 +735,7 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div class="card-title">
             <span>Top-128 Lumped KLD Comparison (Lower is Better · 95% CI)</span>
-            <span class="pill">Step-0 PTQ (Pre-QAD)</span>
+            <span class="pill">{'Post-QAD + Step-0 PTQ' if has_post else 'Step-0 PTQ (Pre-QAD)'}</span>
           </div>
           <svg viewBox="0 0 706 {svg_h}" style="width:100%;height:396px;" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -740,7 +750,7 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
           </svg>
           <div class="legend">
             {('<span><i class="sw box" style="background:#a7f3d0;"></i>TrellisMX v2 Post-QAD</span>' if has_post else '')}
-            <span><i class="sw box" style="background:#34d399;"></i>TrellisMX v2 Same-Engine</span>
+            <span><i class="sw box" style="background:#34d399;"></i>Step-0 Same-Engine</span>
             <span><i class="sw box" style="background:#38bdf8;"></i>vs Native FLARE TP4</span>
             <span><i class="sw box" style="background:#818cf8;"></i>vs Packed B200</span>
             <span><i class="sw box" style="background:#fbbf24;"></i>Pub. Ref BVT3 2.42</span>
@@ -755,55 +765,55 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
           </div>
           <div class="rstack">
             <div class="subbox">
-              <h4><span>Step-0 PTQ ({m['target_bpw']:.3f} bpw) vs Published Refs</span><span class="mono" style="color:#34d399;">Top-128 KLD</span></h4>
+              <h4><span>{stage_lbl} ({m['target_bpw']:.3f} bpw) vs Published Refs</span><span class="mono" style="color:#34d399;">Top-128 KLD</span></h4>
               <table class="tbl">
-                <thead><tr><th>Suite</th><th>v2 Step-0</th><th>vs BVT3 2.42</th><th>vs v3.2 2.50</th></tr></thead>
+                <thead><tr><th>Suite</th><th>{'v2 Post-QAD' if has_post else 'v2 Step-0'}</th><th>vs BVT3 2.42</th><th>vs v3.2 S0</th></tr></thead>
                 <tbody>
                   <tr>
                     <td>2k_prefill_s16</td>
-                    <td>{s2k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{h2k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
                     <td class="good">{deltas_bvt3['2k_prefill_s16']:+.1f}%</td>
                     <td class="good">{deltas_bvt32['2k_prefill_s16']:+.1f}%</td>
                   </tr>
                   <tr>
                     <td>8k_prefill_s64</td>
-                    <td>{s8k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{h8k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
                     <td class="good">{deltas_bvt3['8k_prefill_s64']:+.1f}%</td>
                     <td class="good">{deltas_bvt32['8k_prefill_s64']:+.1f}%</td>
                   </tr>
                   <tr>
                     <td>ood_raw_text</td>
-                    <td>{sood['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{hood['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
                     <td class="good">{deltas_bvt3['ood_raw_text']:+.1f}%</td>
-                    <td class="warn">{deltas_bvt32['ood_raw_text']:+.1f}%</td>
+                    <td class="{'good' if deltas_bvt32['ood_raw_text'] <= 0 else 'warn'}">{deltas_bvt32['ood_raw_text']:+.1f}%</td>
                   </tr>
                 </tbody>
               </table>
-              <div class="note">TrellisMX v2 uses {m['target_bpw'] - bvt32['bpw']:+.3f} bpw fewer bits than BVT v3.2 ({m['target_bpw']:.3f} vs {bvt32['bpw']:.2f} bpw) while cutting 2K and 8K KLD by {abs(deltas_bvt32['2k_prefill_s16']):.1f}% and {abs(deltas_bvt32['8k_prefill_s64']):.1f}%.</div>
+              <div class="note">{f"Post-QAD ({m['target_bpw']:.3f} bpw) cuts Same-Engine Top-128 KLD by {abs(deltas_s0['2k_prefill_s16']):.1f}% / {abs(deltas_s0['8k_prefill_s64']):.1f}% / {abs(deltas_s0['ood_raw_text']):.1f}% from Step-0 and beats BVT v3.2 Step-0 across all 3 suites at {m['target_bpw'] - bvt32['bpw']:+.3f} bpw." if has_post else f"TrellisMX v2 uses {m['target_bpw'] - bvt32['bpw']:+.3f} bpw fewer bits than BVT v3.2 ({m['target_bpw']:.3f} vs {bvt32['bpw']:.2f} bpw) while cutting 2K and 8K KLD by {abs(deltas_bvt32['2k_prefill_s16']):.1f}% and {abs(deltas_bvt32['8k_prefill_s64']):.1f}%."}</div>
             </div>
 
             <div class="subbox">
-              <h4><span>Full-Vocab vs Top-128 Mass Audit</span><span class="mono" style="color:#c4b5fd;">Same-Engine</span></h4>
+              <h4><span>Full-Vocab vs Top-128 Mass Audit ({stage_lbl})</span><span class="mono" style="color:#c4b5fd;">Same-Engine</span></h4>
               <table class="tbl">
                 <thead><tr><th>Suite</th><th>Full-Vocab</th><th>Top-128</th><th>P / Q Cov</th></tr></thead>
                 <tbody>
                   <tr>
                     <td>2k_prefill_s16</td>
-                    <td>{s2k['same_engine_full_vocab']['kl']:.5f}</td>
-                    <td>{s2k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
-                    <td>{s2k['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {s2k['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
+                    <td>{h2k['same_engine_full_vocab']['kl']:.5f}</td>
+                    <td>{h2k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{h2k['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {h2k['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
                   </tr>
                   <tr>
                     <td>8k_prefill_s64</td>
-                    <td>{s8k['same_engine_full_vocab']['kl']:.5f}</td>
-                    <td>{s8k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
-                    <td>{s8k['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {s8k['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
+                    <td>{h8k['same_engine_full_vocab']['kl']:.5f}</td>
+                    <td>{h8k['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{h8k['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {h8k['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
                   </tr>
                   <tr>
                     <td>ood_raw_text</td>
-                    <td>{sood['same_engine_full_vocab']['kl']:.5f}</td>
-                    <td>{sood['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
-                    <td>{sood['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {sood['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
+                    <td>{hood['same_engine_full_vocab']['kl']:.5f}</td>
+                    <td>{hood['same_engine_top128_lumped']['kl_lumped']:.5f}</td>
+                    <td>{hood['same_engine_top128_lumped']['p_cov_pct']:.1f}% / {hood['same_engine_top128_lumped']['q_cov_pct']:.1f}%</td>
                   </tr>
                 </tbody>
               </table>
@@ -841,8 +851,8 @@ def render_lil_yardstick(summary: dict, out_dir: pathlib.Path) -> None:
       </div>
 
       <div class="footer">
-        <span>Published BVT3 2.42 &amp; BVT v3.2 2.50 figures: community/LIL reference comparisons on identical packs (prose only)</span>
-        <span>{esc(m['display_name'])} · Eval {ly['elapsed_total_s']:.1f}s · 8x H100 SXM5 (donated by Lambda Inc.)</span>
+        <span>Published BVT3 2.42 &amp; BVT v3.2 2.50 Step-0 figures: community/LIL reference comparisons on identical packs (prose only)</span>
+        <span>{esc(m['display_name'])} · Eval {eval_elapsed:.1f}s · 8x H100 SXM5 (donated by Lambda Inc.)</span>
       </div>
     </div></body></html>"""
     render_html_to_png(html, out_dir / "lil_yardstick_comparison.png", 1280, 760)
@@ -896,6 +906,15 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
     l_svg.append('<text x="582" y="11" text-anchor="end" fill="#94a3b8" font-size="8.6" font-weight="700" font-family="monospace">2K / 8K KLD</text>')
 
     post_e2 = post_zf.get("equal11_2k", {}).get("by_domain_mean_kld", {}) if has_post else {}
+    post_e8 = post_zf.get("equal11_8k", {}).get("by_domain_mean_kld", {}) if has_post else {}
+    he2k = post_zf.get("equal11_2k", e2k) if has_post else e2k
+    he8k = post_zf.get("equal11_8k", e8k) if has_post else e8k
+    hood = post_zf.get("ood15_2k", ood) if has_post else ood
+    h32k = post_zf.get("longctx_32k") if has_post else None
+    he8_vs_he2_pct = (he8k["equal_domain_mean_kld"] - he2k["equal_domain_mean_kld"]) / he2k["equal_domain_mean_kld"] * 100.0
+    d2k_pct = (he2k["equal_domain_mean_kld"] - e2k["equal_domain_mean_kld"]) / e2k["equal_domain_mean_kld"] * 100.0
+    d8k_pct = (he8k["equal_domain_mean_kld"] - e8k["equal_domain_mean_kld"]) / e8k["equal_domain_mean_kld"] * 100.0
+    dood_pct = (hood["equal_domain_mean_kld"] - ood["equal_domain_mean_kld"]) / ood["equal_domain_mean_kld"] * 100.0
     for idx, (dom, v2) in enumerate(e11_sorted):
         v8 = e8k["by_domain_mean_kld"][dom]
         y = l_top + idx * l_step
@@ -907,11 +926,16 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
         if dom in post_e2:
             px = lx0 + (post_e2[dom] / e11_scale_max) * lw
             l_svg.append(f'<circle cx="{px:.1f}" cy="{y+6.8:.1f}" r="3.2" fill="#fde68a" stroke="#0b1120" stroke-width="1"/>')
+        if dom in post_e8:
+            px8 = lx0 + (post_e8[dom] / e11_scale_max) * lw
+            l_svg.append(f'<circle cx="{px8:.1f}" cy="{y+18.2:.1f}" r="3.2" fill="#f8fafc" stroke="#0b1120" stroke-width="1"/>')
+        disp2 = post_e2[dom] if dom in post_e2 else v2
+        disp8 = post_e8[dom] if dom in post_e8 else v8
         l_svg.append(
             f'<text x="582" y="{y+15.5:.1f}" text-anchor="end" font-size="9.4" font-family="monospace">'
-            f'<tspan fill="#7dd3fc" font-weight="800">{v2:.4f}</tspan>'
+            f'<tspan fill="#7dd3fc" font-weight="800">{disp2:.4f}</tspan>'
             f'<tspan fill="#64748b"> / </tspan>'
-            f'<tspan fill="#6ee7b7" font-weight="800">{v8:.4f}</tspan></text>'
+            f'<tspan fill="#6ee7b7" font-weight="800">{disp8:.4f}</tspan></text>'
         )
 
     # Right panel: 15 OOD domains sorted ascending
@@ -946,14 +970,30 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
         if dom in post_ood:
             px = rx0 + (post_ood[dom] / ood_scale_max) * rw
             r_svg.append(f'<circle cx="{px:.1f}" cy="{y+9.0:.1f}" r="3.2" fill="#34d399" stroke="#0b1120" stroke-width="1"/>')
-        r_svg.append(f'<text x="568" y="{y+13:.1f}" text-anchor="end" fill="{vcol}" font-size="9.4" font-weight="800" font-family="monospace">{val:.4f}</text>')
+        disp_ood = post_ood[dom] if dom in post_ood else val
+        r_svg.append(f'<text x="568" y="{y+13:.1f}" text-anchor="end" fill="{vcol}" font-size="9.4" font-weight="800" font-family="monospace">{disp_ood:.4f}</text>')
 
+    total_pos_disp = total_pos + (h32k["positions"] if h32k else 0)
     badge_txt = (
-        f"Post-QAD + Step-0 · {total_pos:,} Sealed Pos"
+        f"Post-QAD + Step-0 · {total_pos_disp:,} Sealed Pos"
         if has_post
         else f"Step-0 PTQ (Pre-QAD) · {total_pos:,} Sealed Pos"
     )
     badge_cls = "badge green" if has_post else "badge amber"
+    zf_stage_lbl = "Post-QAD" if has_post else "Step-0 PTQ"
+    kpi4_html = (
+        f"""<div class="kpi">
+          <div class="k-lbl">LongCtx-32K · Post-QAD</div>
+          <div class="k-val">{h32k['equal_domain_mean_kld']:.5f}</div>
+          <div class="k-sub">Top-1 {h32k['top1_agreement_pct']:.2f}% · {h32k['positions']:,} pos · 8K vs 2K {he8_vs_he2_pct:+.1f}%</div>
+        </div>"""
+        if h32k is not None
+        else f"""<div class="kpi">
+          <div class="k-lbl">8K vs 2K Context Drift</div>
+          <div class="k-val">{e8_vs_e2_pct:+.1f}%</div>
+          <div class="k-sub">Zero long-context drift · 8K &lt; 2K on {lower_8k_cnt}/{n_e11} domains</div>
+        </div>"""
+    )
 
     html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}
     body {{ width: 1280px; height: 760px; overflow: hidden; }}
@@ -973,31 +1013,27 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
 
       <div class="kpi-strip">
         <div class="kpi">
-          <div class="k-lbl">Equal-11 2K Mean KLD</div>
-          <div class="k-val c">{e2k['equal_domain_mean_kld']:.5f}</div>
-          <div class="k-sub">Top-1 {e2k['top1_agreement_pct']:.2f}% · PPL {e2k['perplexity_ratio']:.3f}x · {e2k['positions']:,} pos ({e2k['windows']} win)</div>
+          <div class="k-lbl">Equal-11 2K · {zf_stage_lbl}</div>
+          <div class="k-val c">{he2k['equal_domain_mean_kld']:.5f}</div>
+          <div class="k-sub">{(f"{d2k_pct:+.1f}% vs S0 ({e2k['equal_domain_mean_kld']:.4f}) · " if has_post else "")}Top-1 {he2k['top1_agreement_pct']:.2f}% · PPL {he2k['perplexity_ratio']:.3f}x</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">Equal-11 8K Mean KLD</div>
-          <div class="k-val">{e8k['equal_domain_mean_kld']:.5f}</div>
-          <div class="k-sub">Top-1 {e8k['top1_agreement_pct']:.2f}% · PPL {e8k['perplexity_ratio']:.3f}x · {e8k['positions']:,} pos ({e8k['windows']} win)</div>
+          <div class="k-lbl">Equal-11 8K · {zf_stage_lbl}</div>
+          <div class="k-val">{he8k['equal_domain_mean_kld']:.5f}</div>
+          <div class="k-sub">{(f"{d8k_pct:+.1f}% vs S0 ({e8k['equal_domain_mean_kld']:.4f}) · " if has_post else "")}Top-1 {he8k['top1_agreement_pct']:.2f}% · PPL {he8k['perplexity_ratio']:.3f}x</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">OOD-15 2K Mean KLD</div>
-          <div class="k-val p">{ood['equal_domain_mean_kld']:.5f}</div>
-          <div class="k-sub">Top-1 {ood['top1_agreement_pct']:.2f}% · PPL {ood['perplexity_ratio']:.3f}x · {ood['positions']:,} pos ({ood['windows']} win)</div>
+          <div class="k-lbl">OOD-15 2K · {zf_stage_lbl}</div>
+          <div class="k-val p">{hood['equal_domain_mean_kld']:.5f}</div>
+          <div class="k-sub">{(f"{dood_pct:+.1f}% vs S0 ({ood['equal_domain_mean_kld']:.4f}) · " if has_post else "")}Top-1 {hood['top1_agreement_pct']:.2f}% · PPL {hood['perplexity_ratio']:.3f}x</div>
         </div>
-        <div class="kpi">
-          <div class="k-lbl">8K vs 2K Context Drift</div>
-          <div class="k-val">{e8_vs_e2_pct:+.1f}%</div>
-          <div class="k-sub">Zero long-context drift · 8K &lt; 2K on {lower_8k_cnt}/{n_e11} domains</div>
-        </div>
+        {kpi4_html}
       </div>
 
       <div class="grid2">
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div class="card-title">
-            <span>Equal-11 Sealed Domains: 2K vs 8K Full-Vocab KLD</span>
+            <span>Equal-11 Sealed Domains: Step-0 Bars &amp; {'Post-QAD Dots' if has_post else '2K vs 8K Full-Vocab KLD'}</span>
             <span class="pill cyan">Equal Weight 1/11</span>
           </div>
           <svg viewBox="0 0 588 372" style="width:100%;height:352px;" xmlns="http://www.w3.org/2000/svg">
@@ -1009,16 +1045,16 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
           </svg>
           <div>
             <div class="qstrip">
-              <div class="qbox"><div class="ql">2K Median</div><div class="qv" style="color:#7dd3fc;">{e2k['median_kld']:.4f}</div></div>
-              <div class="qbox"><div class="ql">2K p90 / p99</div><div class="qv" style="color:#7dd3fc;">{e2k['p90_kld']:.3f} / {e2k['p99_kld']:.3f}</div></div>
-              <div class="qbox"><div class="ql">8K Median</div><div class="qv" style="color:#6ee7b7;">{e8k['median_kld']:.4f}</div></div>
-              <div class="qbox"><div class="ql">8K p90 / p99</div><div class="qv" style="color:#6ee7b7;">{e8k['p90_kld']:.3f} / {e8k['p99_kld']:.3f}</div></div>
+              <div class="qbox"><div class="ql">2K Median</div><div class="qv" style="color:#7dd3fc;">{he2k['median_kld']:.4f}</div></div>
+              <div class="qbox"><div class="ql">2K p90 / p99</div><div class="qv" style="color:#7dd3fc;">{he2k['p90_kld']:.3f} / {he2k['p99_kld']:.3f}</div></div>
+              <div class="qbox"><div class="ql">8K Median</div><div class="qv" style="color:#6ee7b7;">{he8k['median_kld']:.4f}</div></div>
+              <div class="qbox"><div class="ql">8K p90 / p99</div><div class="qv" style="color:#6ee7b7;">{he8k['p90_kld']:.3f} / {he8k['p99_kld']:.3f}</div></div>
             </div>
             <div class="legend">
-              <span><i class="sw box" style="background:#38bdf8;"></i>Equal-11 2K ({e2k['equal_domain_mean_kld']:.5f})</span>
-              <span><i class="sw box" style="background:#34d399;"></i>Equal-11 8K ({e8k['equal_domain_mean_kld']:.5f})</span>
-              {('<span><i class="sw box" style="background:#fde68a;"></i>Post-QAD 2K</span>' if has_post else '')}
-              <span style="color:#94a3b8;">BCa 95% CI: 2K [{e2k['unweighted_bca_ci95'][0]:.4f}, {e2k['unweighted_bca_ci95'][1]:.4f}]</span>
+              <span><i class="sw box" style="background:#38bdf8;"></i>S0 2K ({e2k['equal_domain_mean_kld']:.4f})</span>
+              <span><i class="sw box" style="background:#34d399;"></i>S0 8K ({e8k['equal_domain_mean_kld']:.4f})</span>
+              {('<span><i class="sw box" style="background:#fde68a;"></i>Post 2K</span><span><i class="sw box" style="background:#f8fafc;"></i>Post 8K</span>' if has_post else '')}
+              <span style="color:#94a3b8;">{zf_stage_lbl} BCa 2K [{he2k['unweighted_bca_ci95'][0]:.4f}, {he2k['unweighted_bca_ci95'][1]:.4f}]</span>
             </div>
           </div>
         </div>
@@ -1037,24 +1073,24 @@ def render_equal11_zerofloor(summary: dict, out_dir: pathlib.Path) -> None:
           </svg>
           <div>
             <div class="qstrip">
-              <div class="qbox"><div class="ql">OOD Median</div><div class="qv" style="color:#ddd6fe;">{ood['median_kld']:.4f}</div></div>
-              <div class="qbox"><div class="ql">OOD p90</div><div class="qv" style="color:#ddd6fe;">{ood['p90_kld']:.4f}</div></div>
-              <div class="qbox"><div class="ql">OOD p99</div><div class="qv" style="color:#fde68a;">{ood['p99_kld']:.4f}</div></div>
-              <div class="qbox"><div class="ql">PPL Ratio</div><div class="qv" style="color:#6ee7b7;">{ood['perplexity_ratio']:.3f}x</div></div>
+              <div class="qbox"><div class="ql">OOD Median</div><div class="qv" style="color:#ddd6fe;">{hood['median_kld']:.4f}</div></div>
+              <div class="qbox"><div class="ql">OOD p90</div><div class="qv" style="color:#ddd6fe;">{hood['p90_kld']:.4f}</div></div>
+              <div class="qbox"><div class="ql">OOD p99</div><div class="qv" style="color:#fde68a;">{hood['p99_kld']:.4f}</div></div>
+              <div class="qbox"><div class="ql">PPL Ratio</div><div class="qv" style="color:#6ee7b7;">{hood['perplexity_ratio']:.3f}x</div></div>
             </div>
             <div class="legend">
-              <span><i class="sw box" style="background:#a78bfa;"></i>Below OOD-15 Mean</span>
-              <span><i class="sw box" style="background:#fbbf24;"></i>Above OOD-15 Mean</span>
+              <span><i class="sw box" style="background:#a78bfa;"></i>Step-0 &lt;= Mean</span>
+              <span><i class="sw box" style="background:#fbbf24;"></i>Step-0 &gt; Mean</span>
               {('<span><i class="sw box" style="background:#34d399;"></i>Post-QAD OOD-15</span>' if has_post else '')}
-              <span style="color:#94a3b8;">BCa 95% CI: [{ood['unweighted_bca_ci95'][0]:.4f}, {ood['unweighted_bca_ci95'][1]:.4f}]</span>
+              <span style="color:#94a3b8;">{zf_stage_lbl} BCa [{hood['unweighted_bca_ci95'][0]:.4f}, {hood['unweighted_bca_ci95'][1]:.4f}]</span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="footer">
-        <span>Equal-domain protocol (1/11 &amp; 1/15): no custom weights, no dropped domains · Teacher PPL: {e2k['teacher_mean_ppl']:.2f} / {e8k['teacher_mean_ppl']:.2f} / {ood['teacher_mean_ppl']:.2f}</span>
-        <span>{esc(m['display_name'])} Step-0 PTQ ({m['achieved_bpw']:.6f} bpw) · 8x H100 SXM5 (donated by Lambda Inc.)</span>
+        <span>Equal-domain protocol (1/11 &amp; 1/15): no custom weights, no dropped domains · Right labels show {zf_stage_lbl} KLD · Teacher PPL: {e2k['teacher_mean_ppl']:.2f} / {e8k['teacher_mean_ppl']:.2f} / {ood['teacher_mean_ppl']:.2f}</span>
+        <span>{esc(m['display_name'])} {zf_stage_lbl} ({m['achieved_bpw']:.6f} bpw) · 8x H100 SXM5 (donated by Lambda Inc.)</span>
       </div>
     </div></body></html>"""
     render_html_to_png(html, out_dir / "equal11_zerofloor_breakdown.png", 1280, 760)
@@ -1604,9 +1640,15 @@ def render_qad_training_dynamics(summary: dict, out_dir: pathlib.Path) -> None:
         else f"WAVE-1 COMPLETE · Step {last['step']}/{total_steps}"
     )
     canary_val = (
-        f"Equal-11 2K: {post_zf['equal11_2k']['equal_domain_mean_kld']:.5f}"
-        if (post_zf and "equal11_2k" in post_zf)
+        f"2K {post_zf['equal11_2k']['equal_domain_mean_kld']:.4f} · 8K {post_zf['equal11_8k']['equal_domain_mean_kld']:.4f}"
+        if (post_zf and "equal11_2k" in post_zf and "equal11_8k" in post_zf)
         else "64-window P_VAL canary at Step 20"
+    )
+    w1_can = summary.get("wave1_canary_summary", {})
+    pval_sub = (
+        f"P_VAL {w1_can['step0_pval_kld']:.4f} -&gt; {w1_can['step120_pval_kld']:.4f} ({w1_can['step120_cumulative_rel_drop_pct']:+.2f}%)"
+        if (not is_live and "step120_pval_kld" in w1_can)
+        else "Warmup active"
     )
     pqad_tok_m = summary["datasets"]["splits"]["P_QAD"]["total_tokens"] / 1e6
     pval_win = summary["datasets"]["splits"]["P_VAL"]["num_windows"]
@@ -1623,7 +1665,7 @@ def render_qad_training_dynamics(summary: dict, out_dir: pathlib.Path) -> None:
       <div class="header">
         <div class="title-block">
           <h1>Wave-1 Continuous QAD Training Dynamics (8x H100 SXM5 · EP=8)</h1>
-          <div class="sub">{esc(m['display_name'])} online distillation on {pqad_tok_m:.1f}M-token P_QAD · Orthogonal trainable carriers + expert scales · Live telemetry</div>
+          <div class="sub">{esc(m['display_name'])} online distillation on {pqad_tok_m:.1f}M-token P_QAD · Orthogonal trainable carriers + expert scales · {'Completed' if not is_live else 'Live'} telemetry</div>
         </div>
         <div class="{badge_cls}">{esc(badge_txt)}</div>
       </div>
@@ -1642,7 +1684,7 @@ def render_qad_training_dynamics(summary: dict, out_dir: pathlib.Path) -> None:
         <div class="kpi">
           <div class="k-lbl">Hidden MSE &amp; Grad Norm</div>
           <div class="k-val p">{last['hmse']:.4f} · gn {last['gn']:.2f}</div>
-          <div class="k-sub">Min hMSE {min_hmse_s['hmse']:.4f} (S{min_hmse_s['step']}) · Warmup active</div>
+          <div class="k-sub">Min hMSE {min_hmse_s['hmse']:.4f} (S{min_hmse_s['step']}) · {pval_sub}</div>
         </div>
         <div class="kpi">
           <div class="k-lbl">Peak H100 VRAM (EP=8)</div>
@@ -1690,7 +1732,7 @@ def render_qad_training_dynamics(summary: dict, out_dir: pathlib.Path) -> None:
           <div class="legend">
             <span><i class="sw" style="background:#a78bfa;"></i>Hidden MSE (hmse)</span>
             <span><i class="sw" style="background:#fbbf24;"></i>Gradient Norm (gn)</span>
-            <span style="color:#94a3b8;">LR warmup: {steps[0]['lr']:.2e} -&gt; {last['lr']:.2e}</span>
+            <span style="color:#94a3b8;">{'Cosine LR' if not is_live else 'LR warmup'}: {steps[0]['lr']:.2e} -&gt; {last['lr']:.2e}</span>
           </div>
         </div>
       </div>
@@ -1705,12 +1747,12 @@ def render_qad_training_dynamics(summary: dict, out_dir: pathlib.Path) -> None:
           <div class="rv"><span>8x H100 SXM5</span> exact grad sync<br>Peak VRAM <span>{min_vram:.1f}–{max_vram:.1f} GiB / 80 GiB</span></div>
         </div>
         <div class="ritem">
-          <div class="rl">P_VAL Canary Gate</div>
-          <div class="rv"><span>{esc(canary_val)}</span><br>Disjoint {pval_win}-win validation split</div>
+          <div class="rl">Post-QAD Sealed Equal-11</div>
+          <div class="rv"><span>{esc(canary_val)}</span><br>Disjoint {pval_win}-win P_VAL + sealed eval</div>
         </div>
         <div class="ritem">
           <div class="rl">Post-PTQ Stage Schedule</div>
-          <div class="rv"><span>Wave-1</span> -&gt; Discrete Gate<br><span>Wave-2</span> -&gt; Draft Alignment</div>
+          <div class="rv"><span>Wave-1 (120)</span> -&gt; Discrete (Keep Cont.)<br><span>Wave-2 OPD (24)</span> -&gt; Draft Align (500)</div>
         </div>
       </div>
 

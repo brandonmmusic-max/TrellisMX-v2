@@ -4951,7 +4951,7 @@ class DeepSeekV41TrellisV2Student(nn.Module):
             and self.cfg.use_offload_checkpoint_activations(device)
         )
         offload_min_bytes = 16 * 1024 * 1024 if self.cfg.hidden_size >= 2048 else 1
-        pin_ok = torch.cuda.is_available()
+        pin_ok = torch.cuda.is_available() and bool(getattr(self, "_ckpt_pin_memory", True))
         # Deduplicate live immutable shared tensors (compress_kv, topk_idxs, index_k, candidates) across
         # consecutive consumer layers in this forward pass; pruned each layer so dead tensors free immediately.
         active_shared: dict[int, tuple[int, tuple[torch.Tensor, torch.device]]] = {}

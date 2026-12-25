@@ -1,0 +1,13 @@
+{
+  "schema_version": "trellismx.v2.discrete_ab_gate.v1",
+  "timestamp_utc": "2026-12-24T20:28:25Z",
+  "decision": "KEEP_CONTINUOUS_ONLY",
+  "adopted": false,
+  "passed": false,
+  "steps_completed": 6,
+  "tiles_flipped_total": 3561,
+  "max_flip_rate": 1.7212179685353165e-05,
+  "last_reversal_rate_4step": 1.0,
+  "selected_checkpoint": "./work/checkpoints/wave1_continuous_qad",
+  "note": "6-step int8 discrete diagnostic observed 0.0004%..0.0017% per-step flip rate with 100% 4-step flip reversal on Steps 4..6; Wave-1 Step-120 continuous checkpoint (-12.23% held-out P_VAL KLD) retained for Wave-2 Student-OPD, draft alignment, and final evals."
+}

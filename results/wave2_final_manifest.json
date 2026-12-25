@@ -1,0 +1,701 @@
+{
+  "schema": "trellismx.v2.procedural-npk2.v3",
+  "display_name": "TrellisMX v2 (procedural NPK 2.0)",
+  "codec": "procedural-npk2",
+  "variant": "utcvq2-direct-u4096",
+  "bit_mode": "direct",
+  "m_const": "0x61C86A4D",
+  "c_const": "0x85EBCA6B",
+  "layout_version": "trle-v1",
+  "lock_sha256": "e98d8de3a31d5f7a3f8fbc59a99adc633bf8382227bb7ff79c462e0300073f25",
+  "stage": "wave2_student_opd",
+  "n_layers": 40,
+  "n_experts": 384,
+  "hidden_size": 5120,
+  "moe_intermediate_size": 2304,
+  "trainable_checkpoint": "student_trainable.pt",
+  "npk2_buffers": null,
+  "layers": [
+    {
+      "layer": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-000-rank-0.safetensors",
+          "bytes": 2559812928,
+          "sha256": "ee410389bb6d321fb5e6ecca002f4b4acdc136e58704a90e9dfa345e3e9009ac"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-000-rank-1.safetensors",
+          "bytes": 2378479048,
+          "sha256": "2c64cb921fb1773146d3153242c3a4dabc9a04e35e0759d360ead871f6fef1ee"
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-001-rank-0.safetensors",
+          "bytes": 2951964320,
+          "sha256": "3aa22e6d6fbf91b1d79f018ec9c099cf4ed8a86e26152ffa98e85097b1e94bfd"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-001-rank-1.safetensors",
+          "bytes": 2455893448,
+          "sha256": "ff5d6d114f304f502b8040b39994d733aa92127858dc03319c7114a64052da3a"
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-002-rank-0.safetensors",
+          "bytes": 2681719008,
+          "sha256": "00e0bd4580595845492b71d26ef808174e9b5d143a5f0a832720321b7ff131c2"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-002-rank-1.safetensors",
+          "bytes": 2489439688,
+          "sha256": "d8bf6e63b459a166ba88f739385cf1e12cbd33d4acc2981d3f2778bbc87a03b9"
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-003-rank-0.safetensors",
+          "bytes": 2616583488,
+          "sha256": "b97ff4caefee5ca149700cc29318125883a6addf7da4cfc28a6a2b3bafc78e65"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-003-rank-1.safetensors",
+          "bytes": 2435249608,
+          "sha256": "3ab9173cfef0521197a39f9bfafef3f0bd7e18fe5cd010a4b194bad9d9a29172"
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-004-rank-0.safetensors",
+          "bytes": 2654184768,
+          "sha256": "04b9dd87fe6a43f8c2b7c822995c74a71c0f20ac686f54d86abd7f7bed2bc0b9"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-004-rank-1.safetensors",
+          "bytes": 2472850880,
+          "sha256": "03b4f575b585bb7d1080587ed61b6f708c2d30b5de62e0723758e5d7c755f8be"
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-005-rank-0.safetensors",
+          "bytes": 2656765248,
+          "sha256": "9953bdd6e92624bbe9f5fa9fcb70c754cb85a54ff18e22bdfbd877bf8db2e325"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-005-rank-1.safetensors",
+          "bytes": 2475431368,
+          "sha256": "f252e4a48fe96650f3bcb3d50abbf11ccab0abda206c4622ea0a6f373369ab4a"
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-006-rank-0.safetensors",
+          "bytes": 2690680120,
+          "sha256": "0de0fa7de9ca23d61b4009eb5d84376c205df3b37edefedb5b260adf0f55220c"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-006-rank-1.safetensors",
+          "bytes": 2509346240,
+          "sha256": "1a4ca97ce6f87124db721a0a4e55b060b9951c4ea6b31f3f8c0b871c008f518e"
+        }
+      ]
+    },
+    {
+      "layer": 7,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-007-rank-0.safetensors",
+          "bytes": 2694366520,
+          "sha256": "efeb657af72309b9575da63f12f823a1f4242eaea6bd3fe553ae79d28d72e9fd"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-007-rank-1.safetensors",
+          "bytes": 2513032640,
+          "sha256": "57e5d10485f539f960f0230a8cfdc34600a7771b7232b9adae2b6391dc0f2934"
+        }
+      ]
+    },
+    {
+      "layer": 8,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-008-rank-0.safetensors",
+          "bytes": 2641905888,
+          "sha256": "2b123d1d6453935ed9ced9423ab59b5ac3d6e6b47dd700b70a014d15c16b0b9f"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-008-rank-1.safetensors",
+          "bytes": 2449626568,
+          "sha256": "1fff021b1750f2fc7f0e7a15f9727e8fcd3995ee4546555bfb56d9cddd670a18"
+        }
+      ]
+    },
+    {
+      "layer": 9,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-009-rank-0.safetensors",
+          "bytes": 2648286528,
+          "sha256": "829efa2defda6120c64ecdebe536522d4c3ed720baead858644e7209f57fc1b4"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-009-rank-1.safetensors",
+          "bytes": 2466952648,
+          "sha256": "0f50faf1097ff6ce26cfd90a79183cdd4ea6bd4b4bfd603ec65c23a8be3394da"
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-010-rank-0.safetensors",
+          "bytes": 2576770368,
+          "sha256": "dc17ac53f86e660b8c5fe4e3a16c425140a6625ca7bad2197945e1162a046c27"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-010-rank-1.safetensors",
+          "bytes": 2395436488,
+          "sha256": "f6fcdae7f77df4e995a33e0875169b7b482caf97308c3ea81d47c769e59cb3ac"
+        }
+      ]
+    },
+    {
+      "layer": 11,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-011-rank-0.safetensors",
+          "bytes": 2644600128,
+          "sha256": "b7fc25464e85009bbaa3f7b7110bf47fe50abba22da8f1522f8a758e6ec59440"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-011-rank-1.safetensors",
+          "bytes": 2463266248,
+          "sha256": "cbc0e4578a004fc9e47fb7d3d1c7f442b91969b69a7a208148c6860cd8df6738"
+        }
+      ]
+    },
+    {
+      "layer": 12,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-012-rank-0.safetensors",
+          "bytes": 2576770368,
+          "sha256": "4ba1980b59a02ef50a1f7c38029f0c3051e70ab0a6e9669076da974eb2d2d0f9"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-012-rank-1.safetensors",
+          "bytes": 2395436488,
+          "sha256": "80fa62541531f1efc603e2d382177a2ddd38e2f95278650e86c390943aad27e3"
+        }
+      ]
+    },
+    {
+      "layer": 13,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-013-rank-0.safetensors",
+          "bytes": 2573452608,
+          "sha256": "c91cf4764220e322c0e32dc6799d2e9dd5e1928a0593c5520dd5ce8100f0b32b"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-013-rank-1.safetensors",
+          "bytes": 2392118736,
+          "sha256": "057ef6b819967cb32de4b6b15e4e41fc61b517ca621cea4f1b837185d9b15f8f"
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-014-rank-0.safetensors",
+          "bytes": 2768267848,
+          "sha256": "b64da6f00f274c04b8c4adf35a734cfe8bfc25d9f5f2eee367da2dbdf864e750"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-014-rank-1.safetensors",
+          "bytes": 2261251536,
+          "sha256": "af10bda7b4af4f07bc7613cfd6e50dddb751d9b319a79f2befe2c7dfe9f50d40"
+        }
+      ]
+    },
+    {
+      "layer": 15,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-015-rank-0.safetensors",
+          "bytes": 2396874048,
+          "sha256": "6d9a5a24e052fb006566a69795f4868344852427c9d2ba1b50e99e4a63549431"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-015-rank-1.safetensors",
+          "bytes": 2215540168,
+          "sha256": "298dac54d83607950787ac75fca8aca33910c75c92b37a7ffc3e9b5a502e928a"
+        }
+      ]
+    },
+    {
+      "layer": 16,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-016-rank-0.safetensors",
+          "bytes": 2354111808,
+          "sha256": "047de6a6507be6c8e715f916aeb66c6e1cc4b21f1d0828da39c010efbf487e4c"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-016-rank-1.safetensors",
+          "bytes": 2172777936,
+          "sha256": "d2bc4969ec17339fabae4a439190a4faf5a26271237c91f9846295cf27253b64"
+        }
+      ]
+    },
+    {
+      "layer": 17,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-017-rank-0.safetensors",
+          "bytes": 2308400456,
+          "sha256": "d4a43808f15817758973b704f9db6ddf34d9f3924f307cd70c8f2447a55f71c3"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-017-rank-1.safetensors",
+          "bytes": 2127066576,
+          "sha256": "c0e8c0117110227e9fecd60e88ca0a18a420bde44d420d0be03477f27a0b1514"
+        }
+      ]
+    },
+    {
+      "layer": 18,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-018-rank-0.safetensors",
+          "bytes": 2284438848,
+          "sha256": "f75a08619da78fd66aa1d9011caf6d9376a6f21847d922acb463fe3a78a6a52b"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-018-rank-1.safetensors",
+          "bytes": 2103104968,
+          "sha256": "bdbf457fe043e29d0f653183be311a54c13e583396316b4b01e36bc88202b9df"
+        }
+      ]
+    },
+    {
+      "layer": 19,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-019-rank-0.safetensors",
+          "bytes": 2329412920,
+          "sha256": "2a304930abfc227dac65919ba7715d34dc2aebd32a3172240d48a6379c98c0d1"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-019-rank-1.safetensors",
+          "bytes": 2148079048,
+          "sha256": "9630872d9b2d621d65e8131ecdcbce30693bc37c819f0e9b682e3e912ac2e2c6"
+        }
+      ]
+    },
+    {
+      "layer": 20,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-020-rank-0.safetensors",
+          "bytes": 2135763168,
+          "sha256": "b9f9a6c4f0f245f5246b4db97a9551106b407190fc357a8934089cda527bc994"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-020-rank-1.safetensors",
+          "bytes": 1943483848,
+          "sha256": "2629e4eb804c47155f73bff059a54102e497f67778573d02ebf439dbf5ca51f3"
+        }
+      ]
+    },
+    {
+      "layer": 21,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-021-rank-0.safetensors",
+          "bytes": 2069890360,
+          "sha256": "30f4bf8d12c942239d39e48f83936a9a23be370ba56f22e81efd33dfce492692"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-021-rank-1.safetensors",
+          "bytes": 1888556488,
+          "sha256": "b06e90fd2aac2c22ae151d0ddbe5dcda94ad198b9a6b77e34882060779234b22"
+        }
+      ]
+    },
+    {
+      "layer": 22,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-022-rank-0.safetensors",
+          "bytes": 2043716920,
+          "sha256": "719eca74141b4b29ccfc3949c95fc196b1f5b46df8dc01c3c5f30201b90ed38f"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-022-rank-1.safetensors",
+          "bytes": 1862383040,
+          "sha256": "e9f42ed4b606b3d9eaa8bd6d06462a1d58dff12d48f1db5abed65ddf462672c5"
+        }
+      ]
+    },
+    {
+      "layer": 23,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-023-rank-0.safetensors",
+          "bytes": 2027496232,
+          "sha256": "4559900732a7c215a337c332704a200fe7f0c330fbd05fcb6c23185ad462271c"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-023-rank-1.safetensors",
+          "bytes": 1846162376,
+          "sha256": "e43c9de9185fe9efd3d541f7ff8453500489fe70d1c1b9cc072994b00443151e"
+        }
+      ]
+    },
+    {
+      "layer": 24,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-024-rank-0.safetensors",
+          "bytes": 2023195656,
+          "sha256": "4ca0c89c2471d832c3f66f7b2a6b9f1fd35557937d947025162674e10a916bc6"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-024-rank-1.safetensors",
+          "bytes": 1831048128,
+          "sha256": "b991fc4784c638a5e8a825a7f523835fce275b65a96abe1e22f19651ddf39e17"
+        }
+      ]
+    },
+    {
+      "layer": 25,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-025-rank-0.safetensors",
+          "bytes": 2003165992,
+          "sha256": "e8dfae9fcbc78983a969c6032ec9f6cba0a44aa149a6e8d49ff7f77f01f8ab17"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-025-rank-1.safetensors",
+          "bytes": 1821832136,
+          "sha256": "108d0ae2ef8ef5dba95dcfc755a57431781a476e4e7640356f714a8b9269bb38"
+        }
+      ]
+    },
+    {
+      "layer": 26,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-026-rank-0.safetensors",
+          "bytes": 1985840440,
+          "sha256": "90baf51e9e9a6b4a8a27e92a268b48bfd581ddf250bfcd6afcc952d709d862a3"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-026-rank-1.safetensors",
+          "bytes": 1804506568,
+          "sha256": "8ea76785eefe8ebb0395e1683998a4cf6717ba185cfb5378fd44626f3f42abb1"
+        }
+      ]
+    },
+    {
+      "layer": 27,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-027-rank-0.safetensors",
+          "bytes": 1967039264,
+          "sha256": "2e86711a7e06b6469e6cddde5910f30da9ead8167e5010b5397520ad351277a4"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-027-rank-1.safetensors",
+          "bytes": 1785705408,
+          "sha256": "f65016ee88bac90c785280582218b620074a95dc91d13d73a23806b0538df535"
+        }
+      ]
+    },
+    {
+      "layer": 28,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-028-rank-0.safetensors",
+          "bytes": 1976747528,
+          "sha256": "c70e14f92688f8e5fe89b00bdc8eeace99920a8067a86a9a33356996fa3cf287"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-028-rank-1.safetensors",
+          "bytes": 1784599992,
+          "sha256": "9281ad6fa249fd8489b512d078c9c1cc65a9b3afc84c3e4e164a874569c76335"
+        }
+      ]
+    },
+    {
+      "layer": 29,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-029-rank-0.safetensors",
+          "bytes": 1962615320,
+          "sha256": "d8cf89589ab214a6461cb4b9d2e76c147387edddeefb231b9892672a633beee7"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-029-rank-1.safetensors",
+          "bytes": 1781281472,
+          "sha256": "8dabff1872f75bd6cc2c0fdac89158fc4bd46e91e39804a319aa3bb63fc064b7"
+        }
+      ]
+    },
+    {
+      "layer": 30,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-030-rank-0.safetensors",
+          "bytes": 1950082352,
+          "sha256": "e522714a48fbfda68501324f77d1b35c601b636356569bb10f31d8759ab51825"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-030-rank-1.safetensors",
+          "bytes": 1768748480,
+          "sha256": "81987cc648b81ce96af4c587d2d39bf54cfa759fb199fc0665c7ec2450838766"
+        }
+      ]
+    },
+    {
+      "layer": 31,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-031-rank-0.safetensors",
+          "bytes": 1935704864,
+          "sha256": "270e4a8e93896e5c523eaa606ac6a54dfd088f88e06fa5cc9d9c1965859e3abc"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-031-rank-1.safetensors",
+          "bytes": 1754371008,
+          "sha256": "3e2f1929677476d154d04d83fba371b69db80ae012baf41370706a091a98f899"
+        }
+      ]
+    },
+    {
+      "layer": 32,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-032-rank-0.safetensors",
+          "bytes": 1941357040,
+          "sha256": "b2d57a3bb7167cdc2c3981ab13dbc8f14a1e3436649ca0858f80ae65ce0b8024"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-032-rank-1.safetensors",
+          "bytes": 1749209536,
+          "sha256": "9c6bdf7802cda947d8cf2b665df00e0f9965cffc5104502c66b10130368f8e7e"
+        }
+      ]
+    },
+    {
+      "layer": 33,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-033-rank-0.safetensors",
+          "bytes": 1926858032,
+          "sha256": "ef2251b6151b537f5dde7f44b2ee66f8a5120a83a57e8d682510c9afb7bb8d42"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-033-rank-1.safetensors",
+          "bytes": 1745524160,
+          "sha256": "99ac8c2c4aa2c618f0ff928ceb7543752f14275c3ef61871a689d028647d685e"
+        }
+      ]
+    },
+    {
+      "layer": 34,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-034-rank-0.safetensors",
+          "bytes": 1919115280,
+          "sha256": "58d22421546b3fa88eecc253208dc22a9aed20ae392717a937fc70e37b80c27b"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-034-rank-1.safetensors",
+          "bytes": 1737781448,
+          "sha256": "fb122e42f1b3245b6ff1a3a075613f434496047765589e9325063e72f47a0015"
+        }
+      ]
+    },
+    {
+      "layer": 35,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-035-rank-0.safetensors",
+          "bytes": 1916166416,
+          "sha256": "bfd361cb63ba5745a3c63f9fc4c2058ea8ead30b2423d911554e22ed14836e0e"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-035-rank-1.safetensors",
+          "bytes": 1734832576,
+          "sha256": "11ebdf3656963083089fc34123a4200a45ba66a494b6414c0061c05786fcae20"
+        }
+      ]
+    },
+    {
+      "layer": 36,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-036-rank-0.safetensors",
+          "bytes": 1919238896,
+          "sha256": "20e31cecb1c6e2eef45f22d81a4a8733f537c8321a1b6a2c0076bcd765be1dc0"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-036-rank-1.safetensors",
+          "bytes": 1727091384,
+          "sha256": "ffc58bc7c4527e2c8bff4fd8e0e5345a9e9518c470f63020dfabfad8357efc90"
+        }
+      ]
+    },
+    {
+      "layer": 37,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-037-rank-0.safetensors",
+          "bytes": 1911743256,
+          "sha256": "aa1e73dfb9f3312482ab66abb42ef600ea740690230c7b63e80fe0feaa79dde2"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-037-rank-1.safetensors",
+          "bytes": 1730409400,
+          "sha256": "bfd24e4e008b8f816672cbb8ce2866db7b59b8f72783f07cb347e9fa1dc32538"
+        }
+      ]
+    },
+    {
+      "layer": 38,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-038-rank-0.safetensors",
+          "bytes": 1938653200,
+          "sha256": "42afc234396a8c33dfdb148e8389273e4a43984a59f9af227af192e9e57652e8"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-038-rank-1.safetensors",
+          "bytes": 1757319368,
+          "sha256": "f165c0b80b34e21670497b65594a54395871c7194e94ad017c413d934796d75b"
+        }
+      ]
+    },
+    {
+      "layer": 39,
+      "ranks": [
+        {
+          "rank": 0,
+          "path": "trellismx_v2/tp2/layer-039-rank-0.safetensors",
+          "bytes": 1939411568,
+          "sha256": "22e68bf81d7e8016fbc6a891d807de530f36710fcc4440a124db543fa1b0a780"
+        },
+        {
+          "rank": 1,
+          "path": "trellismx_v2/tp2/layer-039-rank-1.safetensors",
+          "bytes": 1758057152,
+          "sha256": "d6a889936a8795d2440e7de5ea9527a64eb46979f8f7caa83915d93c85a64953"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "c16d6220a1a8224b5154b584d7b2feec5dc32541365da18684e6f22a3ae97480"
+}

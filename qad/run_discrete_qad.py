@@ -13,15 +13,19 @@ checkpoint pointer (`ENABLE_DISCRETE_FLIPS` vs `KEEP_CONTINUOUS_ONLY`).
 from __future__ import annotations
 
 import argparse
+import faulthandler
 import gc
 import json
 import math
 import os
 from pathlib import Path
 import re
+import resource
 import sys
 import time
 from typing import Any, Literal, Mapping, Sequence
+
+faulthandler.enable()
 
 import torch
 import torch.distributed as dist
@@ -170,15 +174,47 @@ def _register_student_shards_into_master_store(
     return layer_order
 
 
-def _pack_rowwise_int8_grad(g_gpu: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """Quantize a 2D expert gradient on GPU to per-row symmetric int8 + FP32 scale (4x smaller host RAM)."""
+def _quantize_rowwise_int8_gpu(g_gpu: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Quantize a 2D expert gradient on GPU to per-row symmetric int8 + FP32 scale."""
     g_f32 = g_gpu if g_gpu.dtype == torch.float32 else g_gpu.float()
     row_scale = g_f32.abs().amax(dim=-1, keepdim=True).clamp_min(1e-30) / 127.0
     q_i8 = torch.round(g_f32 / row_scale).clamp_(-127.0, 127.0).to(torch.int8)
+    return q_i8, row_scale
+
+
+def _pack_rowwise_int8_grad(g_gpu: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Quantize a 2D expert gradient on GPU and copy to fresh CPU tensors (4x smaller host RAM)."""
+    q_i8, row_scale = _quantize_rowwise_int8_gpu(g_gpu)
     return (
         q_i8.to(device="cpu", non_blocking=False).contiguous(),
         row_scale.to(device="cpu", non_blocking=False).contiguous(),
     )
+
+
+def _try_malloc_trim() -> None:
+    """Ask glibc to return free heap arena pages to the OS after large CPU dict clears."""
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
+def _freeze_non_s0_params_for_discrete_qad(student: DeepSeekV41TrellisV2Student) -> dict[str, bool]:
+    """Freeze all non-expert dense weights during discrete QAD, keeping only expert `s0` trainable so
+    backward flows cleanly through every `_NPK2ExpertMatmulFn` without computing unused dense `dL/dW`."""
+    saved: dict[str, bool] = {}
+    for name, p in student.named_parameters():
+        saved[name] = bool(p.requires_grad)
+        is_expert_s0 = (".ffn.s0_gate" in name) or (".ffn.s0_up" in name) or (".ffn.s0_down" in name)
+        p.requires_grad_(is_expert_s0)
+    return saved
+
+
+def _restore_param_requires_grad(student: DeepSeekV41TrellisV2Student, saved: Mapping[str, bool]) -> None:
+    for name, p in student.named_parameters():
+        if name in saved:
+            p.requires_grad_(saved[name])
 
 
 def _compute_routed_expert_gradients_accum(
@@ -200,13 +236,71 @@ def _compute_routed_expert_gradients_accum(
     """Capture exact token-weighted active-expert `dL/dW_rot` with equal-`seq_len` microbatch packing.
 
     Packs equal-`seq_len` microbatches up to `max_batch_tokens` (`B=4` at 2K, `B=2` at 4K, `B=1` at 8K/16K).
-    When `grad_storage_dtype == 'int8_rowwise'`, stores CPU gradients as `(int8_q, fp32_row_scale)` (`~506 GiB`
-    across 8 ranks instead of `~2,025 GiB` in FP32, avoiding 1.7 TiB host OOM on 40-layer 543.6B models) with
-    GPU-side dequantize-add-requantize (`cos > 0.9999`).
+    When `grad_storage_dtype == 'int8_rowwise'`, stages active-layer gradients on GPU and flushes ONCE per
+    `(layer, proj, tp_chunk)` slab (`~240` bulk transfers per group instead of `~46,080` per-expert blocking
+    syncs) into in-place per-row symmetric `int8` + FP32 scale CPU buffers (`~506 GiB` across 8 ranks).
     """
     sparse_grads: dict[tuple[int, str, int, int], Any] = {}
     sparse_tokens: dict[tuple[int, str, int, int], int] = {}
     expert_counts_cpu: dict[int, torch.Tensor] = {}
+
+    # Active-layer GPU staging for int8_rowwise mode (flushed once per layer transition in backward).
+    active_gpu_layer: list[int | None] = [None]
+    gpu_layer_q: dict[tuple[str, int, int], torch.Tensor] = {}
+    gpu_layer_s: dict[tuple[str, int, int], torch.Tensor] = {}
+
+    def _flush_active_gpu_layer() -> None:
+        lid = active_gpu_layer[0]
+        if lid is None or not gpu_layer_q:
+            active_gpu_layer[0] = None
+            return
+        # Group by (proj_name, tp_chunk) so each slab does ONE contiguous D2H / H2D bulk transfer!
+        by_slab: dict[tuple[str, int], list[int]] = {}
+        for pname, tpc, eloc in gpu_layer_q.keys():
+            by_slab.setdefault((pname, tpc), []).append(eloc)
+        for (pname, tpc), elocs in by_slab.items():
+            elocs.sort()
+            existing = [e for e in elocs if (lid, pname, tpc, e) in sparse_grads]
+            fresh = [e for e in elocs if (lid, pname, tpc, e) not in sparse_grads]
+            if existing:
+                dev = gpu_layer_q[(pname, tpc, existing[0])].device
+                prev_q_stack = torch.stack([sparse_grads[(lid, pname, tpc, e)][0] for e in existing], dim=0).to(
+                    device=dev, dtype=torch.float32, non_blocking=False
+                )
+                prev_s_stack = torch.stack([sparse_grads[(lid, pname, tpc, e)][1] for e in existing], dim=0).to(
+                    device=dev, dtype=torch.float32, non_blocking=False
+                )
+                new_q_stack = torch.stack([gpu_layer_q[(pname, tpc, e)] for e in existing], dim=0).float()
+                new_s_stack = torch.stack([gpu_layer_s[(pname, tpc, e)] for e in existing], dim=0)
+                acc_stack = prev_q_stack * prev_s_stack + new_q_stack * new_s_stack
+                del prev_q_stack, prev_s_stack, new_q_stack, new_s_stack
+                out_s = acc_stack.abs().amax(dim=-1, keepdim=True).clamp_min(1e-30) / 127.0
+                out_q = torch.round(acc_stack / out_s).clamp_(-127.0, 127.0).to(torch.int8)
+                del acc_stack
+                out_q_cpu = out_q.to(device="cpu", non_blocking=False)
+                out_s_cpu = out_s.to(device="cpu", non_blocking=False)
+                del out_q, out_s
+                for idx_e, e in enumerate(existing):
+                    pq_c, ps_c = sparse_grads[(lid, pname, tpc, e)]
+                    pq_c.copy_(out_q_cpu[idx_e])
+                    ps_c.copy_(out_s_cpu[idx_e])
+                del out_q_cpu, out_s_cpu
+            if fresh:
+                q_cpu_stack = torch.stack([gpu_layer_q[(pname, tpc, e)] for e in fresh], dim=0).to(
+                    device="cpu", non_blocking=False
+                )
+                s_cpu_stack = torch.stack([gpu_layer_s[(pname, tpc, e)] for e in fresh], dim=0).to(
+                    device="cpu", non_blocking=False
+                )
+                for idx_e, e in enumerate(fresh):
+                    sparse_grads[(lid, pname, tpc, e)] = (
+                        q_cpu_stack[idx_e].clone().contiguous(),
+                        s_cpu_stack[idx_e].clone().contiguous(),
+                    )
+                del q_cpu_stack, s_cpu_stack
+        gpu_layer_q.clear()
+        gpu_layer_s.clear()
+        active_gpu_layer[0] = None
 
     def _on_expert_grad(
         layer_id: int,
@@ -216,20 +310,23 @@ def _compute_routed_expert_gradients_accum(
         dw_rot: torch.Tensor,
         n_tokens: int,
     ) -> None:
-        key = (int(layer_id), str(proj_name), int(tp_chunk), int(e_loc))
+        lid = int(layer_id)
+        pname = str(proj_name)
+        tpc = int(tp_chunk)
+        eloc = int(e_loc)
+        key = (lid, pname, tpc, eloc)
         if grad_storage_dtype == "int8_rowwise":
-            g_new = dw_rot.detach().float()
-            dev = g_new.device
-            prev = sparse_grads.get(key)
-            if prev is not None:
-                prev_q_cpu, prev_s_cpu = prev
-                acc = prev_q_cpu.to(device=dev, dtype=torch.float32) * prev_s_cpu.to(device=dev, dtype=torch.float32)
-                acc.add_(g_new)
-                sparse_grads[key] = _pack_rowwise_int8_grad(acc)
+            if active_gpu_layer[0] is not None and active_gpu_layer[0] != lid:
+                _flush_active_gpu_layer()
+            active_gpu_layer[0] = lid
+            q_gpu, s_gpu = _quantize_rowwise_int8_gpu(dw_rot.detach())
+            subk = (pname, tpc, eloc)
+            if subk in gpu_layer_q:
+                acc = gpu_layer_q[subk].float() * gpu_layer_s[subk] + q_gpu.float() * s_gpu
+                q_gpu, s_gpu = _quantize_rowwise_int8_gpu(acc)
                 del acc
-            else:
-                sparse_grads[key] = _pack_rowwise_int8_grad(g_new)
-            del g_new
+            gpu_layer_q[subk] = q_gpu
+            gpu_layer_s[subk] = s_gpu
         else:
             g_cpu = dw_rot.detach().to(device="cpu", dtype=torch.float32)
             if key in sparse_grads:
@@ -245,45 +342,77 @@ def _compute_routed_expert_gradients_accum(
         group_by_on_policy=False,
         isolate_last=False,
     )
+    # Process longest sequences (16K -> 8K -> 4K -> 2K) first so peak checkpoint boundary buffers never
+    # coincide with full sparse_grads AND never trigger CachingHostAllocator pool resizing.
+    packed_groups = sorted(
+        packed_groups,
+        key=lambda g: (max(int(s.input_ids.shape[1]) for s in g), sum(int(s.input_ids.numel()) for s in g)),
+        reverse=True,
+    )
     acc_loss = 0.0
     acc_kl = 0.0
 
     student.train()
+    saved_req_grad = _freeze_non_s0_params_for_discrete_qad(student)
     student.zero_grad(set_to_none=True)
-    with student.capture_expert_weight_grads(_on_expert_grad):
-        for grp in packed_groups:
-            t_batch = fetch_teacher_group_batch(teacher_runner, grp)
-            mb_w = float(t_batch.input_ids.numel()) / float(total_toks)
-            s_out = student.forward_features(
-                t_batch.input_ids,
-                engram_embeds=t_batch.engram_embeds if t_batch.engram_embeds else None,
-                capture_layers=(),
-                capture_indexer=False,
-                capture_routing=True,
-            )
-            loss, kl_val, _ = tiled_kl_and_smooth_nucleus_tv(
-                s_out.final_hidden[:, :-1, :],
-                student.lm_head_weight,
-                t_batch.final_hidden[:, :-1, :],
-                teacher_runner.lm_head_weight,
-                kl_mode="forward_kl",
-                kl_weight=1.0,
-                tv_weight=0.1,
-                block_n=tile_block_n,
-                block_v=tile_block_v,
-            )
-            (loss * mb_w).backward()
+    is_rank0 = not (dist.is_available() and dist.is_initialized()) or dist.get_rank() == 0
+    try:
+        with student.capture_expert_weight_grads(_on_expert_grad):
+            for g_idx, grp in enumerate(packed_groups):
+                t_batch = fetch_teacher_group_batch(teacher_runner, grp)
+                mb_w = float(t_batch.input_ids.numel()) / float(total_toks)
+                s_out = student.forward_features(
+                    t_batch.input_ids,
+                    engram_embeds=t_batch.engram_embeds if t_batch.engram_embeds else None,
+                    capture_layers=(),
+                    capture_indexer=False,
+                    capture_routing=True,
+                )
+                loss, kl_val, _ = tiled_kl_and_smooth_nucleus_tv(
+                    s_out.final_hidden[:, :-1, :],
+                    student.lm_head_weight,
+                    t_batch.final_hidden[:, :-1, :],
+                    teacher_runner.lm_head_weight,
+                    kl_mode="forward_kl",
+                    kl_weight=1.0,
+                    tv_weight=0.1,
+                    block_n=tile_block_n,
+                    block_v=tile_block_v,
+                )
+                (loss * mb_w).backward()
+                _flush_active_gpu_layer()
 
-            acc_loss += float(loss.detach().item()) * mb_w
-            acc_kl += float(kl_val.item()) * mb_w
-            for lid, cnt in s_out.expert_counts.items():
-                c_cpu = cnt.detach().cpu()
-                if lid in expert_counts_cpu:
-                    expert_counts_cpu[lid].add_(c_cpu)
-                else:
-                    expert_counts_cpu[lid] = c_cpu
-            student.zero_grad(set_to_none=True)
-            del t_batch, s_out, loss, kl_val
+                acc_loss += float(loss.detach().item()) * mb_w
+                acc_kl += float(kl_val.item()) * mb_w
+                for lid, cnt in s_out.expert_counts.items():
+                    c_cpu = cnt.detach().cpu()
+                    if lid in expert_counts_cpu:
+                        expert_counts_cpu[lid].add_(c_cpu)
+                    else:
+                        expert_counts_cpu[lid] = c_cpu
+                student.zero_grad(set_to_none=True)
+                student.clear_checkpoint_pin_pool()
+                del t_batch, s_out, loss, kl_val
+                if is_rank0:
+                    rss_gib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / float(1 << 20)
+                    sg_bytes = sum(
+                        (v[0].nbytes + v[1].nbytes) if isinstance(v, tuple) else v.nbytes
+                        for v in sparse_grads.values()
+                    )
+                    vram_gib = (
+                        float(torch.cuda.memory_allocated()) / float(1 << 30)
+                        if torch.cuda.is_available()
+                        else 0.0
+                    )
+                    print(
+                        f"[discrete-qad:accum] grp={g_idx + 1}/{len(packed_groups)} "
+                        f"shards_hit={len(sparse_grads)} sparse_grads_gib={sg_bytes / float(1 << 30):.2f} "
+                        f"rank0_maxrss_gib={rss_gib:.2f} vram_gib={vram_gib:.2f}",
+                        flush=True,
+                    )
+    finally:
+        _flush_active_gpu_layer()
+        _restore_param_requires_grad(student, saved_req_grad)
 
     return acc_loss, acc_kl, sparse_grads, sparse_tokens, expert_counts_cpu
 
@@ -638,7 +767,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--steps", type=int, default=64, help="Total target discrete QAD step count (e.g. 64 or 192).")
     p.add_argument("--hysteresis-tau", type=float, default=0.05, help="Exact FP32 excursion-split Schmitt hysteresis tau.")
     p.add_argument("--full-sweep-interval", type=int, default=64, help="Periodic full-tile re-Viterbi sweep cadence.")
-    p.add_argument("--lr", type=float, default=1e-3, help="Discrete trust-ratio SGD learning rate.")
+    p.add_argument("--lr", type=float, default=5e-3, help="Discrete trust-ratio SGD learning rate.")
+    p.add_argument(
+        "--max-trust-ratio",
+        type=float,
+        default=1e6,
+        help="Upper cap on per-expert LARS trust ratio ||W||/||g|| (1e6 prevents clamping sparse 384-expert MoE grads).",
+    )
     p.add_argument("--tau-trust", type=float, default=2.5, help="QuEST trust-mask radius multiplier in sigma_R.")
     p.add_argument(
         "--min-relative-drop",
@@ -923,9 +1058,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 student = DeepSeekV41TrellisV2Student(cfg, is_teacher=False, pg=pg, device=device)
                 load_info = load_student_from_v3_or_qad_dir(student, teacher, args.student_dir, tp_size=args.tp_size)
 
-            # Avoid PyTorch CachingHostAllocator power-of-2 pinned-RAM bloat (~1.1 TiB locked Shmem across 968 shards/rank)
-            # on full 40-layer 543.6B runs; exact-byte NUMA-local pageable tensors keep total host RAM ~695 GiB.
+            # Avoid PyTorch CachingHostAllocator power-of-2 pinned-RAM bloat (~1.1 TiB locked Shmem across 968 shards/rank
+            # plus ~408 GiB pinned checkpoint boundary pool resizing on 2K->16K) on full 40-layer 543.6B runs;
+            # exact-byte NUMA-local pageable tensors keep total host RAM comfortably inside 1.77 TiB.
             pin_backing = cfg.n_layers < 8
+            if not pin_backing:
+                student._ckpt_pin_memory = False
             master_store = PinnedInt8MasterStore(
                 ep_rank=rank,
                 ep_world_size=world_size,
@@ -942,6 +1080,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 hysteresis_tau=float(args.hysteresis_tau),
                 full_sweep_interval=int(args.full_sweep_interval),
                 lr=float(args.lr),
+                max_trust_ratio=float(args.max_trust_ratio),
                 seed=int(args.seed),
                 freeze_s0_during_discrete_gate=not args.post_flip_s0_refit,
                 ep_rank=rank,
@@ -966,11 +1105,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else "fp32"
             )
             if rank == 0:
+                rss_gib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / float(1 << 20)
                 print(
                     f"[discrete-qad] engine={'cuda_DiscreteWindowedQADEngine' if engine is not None else 'cpu_reference'} "
                     f"tile_layout={load_info.get('tile_layout')} tp_chunks={load_info.get('tp_chunks')} "
                     f"shards={len(layer_order)} rates={registered_rates} "
-                    f"grad_storage={grad_storage_dtype} engram_mmap={engram_provider is not None}",
+                    f"pin_backing={pin_backing} grad_storage={grad_storage_dtype} "
+                    f"rank0_maxrss_gib={rss_gib:.2f} engram_mmap={engram_provider is not None}",
                     flush=True,
                 )
 
@@ -1029,6 +1170,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
                 _sync_master_store_back_to_student(student, master_store, sync_s0=bool(args.post_flip_s0_refit))
                 sparse_grads.clear()
+                _try_malloc_trim()
                 all_tels.extend(step_tels)
                 step_elapsed_s = max(1e-3, time.perf_counter() - t_step_start)
                 peak_vram_gib = (
@@ -1104,8 +1246,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 engine = None
             del master_store
             gc.collect()
-            if device.type == "cuda":
-                torch.cuda.empty_cache()
 
             # Export lossless v3 N4 x K64 discrete checkpoint BEFORE A/B gate (so student memory can be reused!)
             manifest = export_student_checkpoint(

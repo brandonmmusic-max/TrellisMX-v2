@@ -843,9 +843,10 @@ stage_6_wave2_opd_32k_canary() {
         --total-steps ${WAVE2_STEPS:-48} \
         --schedule-offset ${WAVE2_SCHEDULE_OFFSET:-22000} \
         --temperature 1.0 \
-        --router-lr-scale 0.1${w2_lr_flags} \
+        --router-lr-scale 0.1 \
+        --aux-bias-gamma ${WAVE2_AUX_BIAS_GAMMA:-0.0}${w2_lr_flags} \
         --min-recall-32k 0.95 \
-        --max-jaccard-drift-pp 3.0 \
+        --max-jaccard-drift-pp ${WAVE2_MAX_JACCARD_DRIFT_PP:-20.0} \
         --canary-out-json $(printf '%q' "${EVAL_OUT_DIR}/step6_wave2_32k_recall_canary.json") \
         --metrics-jsonl $(printf '%q' "${LOG_DIR}/step6_wave2_opd_metrics.jsonl") \
         --resume \

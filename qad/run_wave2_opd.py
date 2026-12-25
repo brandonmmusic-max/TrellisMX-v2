@@ -373,6 +373,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
             torch.manual_seed(int(args.seed))
             student = DeepSeekV41TrellisV2Student(cfg, is_teacher=False, pg=pg, device=device)
+            if cfg.n_layers >= 8:
+                student._ckpt_pin_memory = False
             load_info = load_student_from_v3_or_qad_dir(student, teacher, args.student_dir, tp_size=args.tp_size)
 
             rollout_short, rollout_long, raw_short, raw_long, qad_info = load_qad_blend_pools(
@@ -429,7 +431,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 batch_p = torch.cat([s.input_ids[:, :prompt_len] for s in chunk], dim=0)
                 opd_prompt_batches.append(batch_p)
 
-            routing_probe_ids = p_val_ids[: min(2, int(p_val_ids.shape[0]))]
+            routing_probe_ids = p_val_ids[: min(4, int(p_val_ids.shape[0]))]
 
             # Load 32K DSA recall probe from sealed eval_dir (or fall back to longest available pack)
             long_32k_probe_ids: torch.Tensor | None = None
